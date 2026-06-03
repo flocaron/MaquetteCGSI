@@ -2026,8 +2026,6 @@ header {
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0 4px 14px rgba(0,0,0,0.07);
-    text-decoration: none;
-    color: #1F2A44;
     transition: transform 0.25s, box-shadow 0.25s;
     display: flex;
     flex-direction: column;
@@ -2038,6 +2036,15 @@ header {
     box-shadow: 0 14px 32px rgba(67,88,216,0.15);
 }
 
+/* Lien interne (image + infos) */
+.home-product-link {
+    text-decoration: none;
+    color: #1F2A44;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
 .home-product-card img {
     width: 100%;
     height: 195px;
@@ -2045,7 +2052,7 @@ header {
 }
 
 .home-product-info {
-    padding: 14px 16px 18px;
+    padding: 14px 16px 10px;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -2067,7 +2074,66 @@ header {
     font-size: 1.05rem;
     font-weight: 800;
     color: #3444B8;
-    margin-top: 10px;
+    margin-top: 8px;
+}
+
+/* Bouton Ajouter au panier */
+.home-add-cart {
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-top: 1px solid #EEF1FF;
+    background: #f5f7ff;
+    color: #3444B8;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s, color 0.2s;
+    border-radius: 0 0 15px 15px;
+}
+
+.home-add-cart:hover {
+    background: #3444B8;
+    color: white;
+}
+
+.home-add-cart.added {
+    background: #1B5E20;
+    color: white;
+}
+
+/* Toast — fonctionne sur toutes les pages */
+.toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1F2A44;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 40px;
+    font-size: 0.93rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.22);
+    z-index: 9999;
+    white-space: nowrap;
+    animation: toastIn 0.3s ease forwards;
+}
+
+.toast.toast-cart {
+    background: #1B5E20;
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(14px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
 
 @media (max-width: 768px) {
@@ -2116,28 +2182,6 @@ header {
 /* =========================
    UTILITAIRES ERGONOMIQUES
 ========================= */
-
-/* --- Toast de confirmation --- */
-.toast{
-    position:fixed;
-    bottom:24px;
-    left:50%;
-    transform:translateX(-50%);
-    background:#1B5E20;
-    color:white;
-    padding:14px 24px;
-    border-radius:10px;
-    font-size:1rem;
-    font-weight:500;
-    z-index:9999;
-    box-shadow:0 4px 16px rgba(0,0,0,.25);
-    animation:fadeInUp .3s ease;
-}
-
-@keyframes fadeInUp{
-    from{ opacity:0; transform:translateX(-50%) translateY(12px); }
-    to  { opacity:1; transform:translateX(-50%) translateY(0); }
-}
 
 /* --- Champs : aide et erreur --- */
 .field-hint{
