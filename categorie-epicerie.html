@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Quartier Circuit Court &mdash; Épicerie</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">&#127807; QuartierCourt</a>
+            </div>
+            <div class="search-container">
+                <input type="search" aria-label="Rechercher un produit" placeholder="Rechercher un produit...">
+                <button aria-label="Lancer la recherche"><i class="fas fa-search" aria-hidden="true"></i></button>
+            </div>
+            <div class="nav-icons">
+                <a href="map.html" aria-label="Voir la carte"><i class="fas fa-map" aria-hidden="true"></i></a>
+                <a href="#" id="cart-btn" aria-label="Ouvrir le panier"><i class="fas fa-shopping-cart" aria-hidden="true"></i></a>
+                <a href="profil.html" aria-label="Mon profil"><i class="fas fa-user-circle" aria-hidden="true"></i></a>
+                <a href="admin.html" aria-label="Administration"><i class="fas fa-user-shield" aria-hidden="true"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="catalogue-layout">
+
+        <aside class="filters">
+            <h2>Filtres</h2>
+            <div class="filter-block">
+                <h3>Prix</h3>
+                <label for="prix-min">Min (&euro;)</label>
+                <input type="number" id="prix-min" placeholder="0" min="0">
+                <label for="prix-max">Max (&euro;)</label>
+                <input type="number" id="prix-max" placeholder="50" min="0">
+            </div>
+            <div class="filter-block">
+                <h3>Type</h3>
+                <label><input type="checkbox"> Bio</label>
+                <label><input type="checkbox"> Local</label>
+                <label><input type="checkbox"> Saison</label>
+            </div>
+            <div class="filter-block">
+                <h3>Vendeur</h3>
+                <label><input type="checkbox"> Producteur</label>
+                <label><input type="checkbox"> Particulier</label>
+                <label><input type="checkbox"> Coop&eacute;rative</label>
+            </div>
+            <button class="apply-filters">Appliquer les filtres</button>
+            <button type="button" class="reset-filters" id="reset-filters">R&eacute;initialiser les filtres</button>
+        </aside>
+
+        <section class="products">
+            <h1>Épicerie</h1>
+            <p class="subtitle">Conserves, miel, confiture et épicerie fine produits localement</p>
+            <div class="grid-categories">
+                <div class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.epiceriebonnemaison.com%2Fwp-content%2Fuploads%2F2023%2F02%2FEpicerie-du-terroir-Epicerie-fine-75018-boutique-petitscommerces.fr_-scaled-1.jpg&f=1&nofb=1&ipt=d7dbe16b392a80b6a4b5c75f28a47f56a49cd7e60244aa80dd6e0252407c77f2" alt="Épicerie fine">
+                    <h3>Épicerie fine</h3>
+                </div>
+                <div class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lespecialdujour.com%2Fwp-content%2Fuploads%2F2020%2F05%2Fmiel-artisanal.jpg&f=1&nofb=1&ipt=9e3b2c" alt="Miel artisanal">
+                    <h3>Miel artisanal</h3>
+                </div>
+                <div class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.les-cremes-de-bresse.fr%2Fwp-content%2Fuploads%2F2022%2F07%2Fconfiture.jpg&f=1&nofb=1&ipt=8d2c1a" alt="Confiture maison">
+                    <h3>Confiture maison</h3>
+                </div>
+                <div class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.bienmanger.com%2Fconserves-legumes.jpg&f=1&nofb=1&ipt=7a1b3d" alt="Conserves de légumes">
+                    <h3>Conserves de légumes</h3>
+                </div>
+                <div class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.pourdebon.com%2Fwp-content%2Fuploads%2F2020%2F09%2Fhuile-olive.jpg&f=1&nofb=1&ipt=6b2a1c" alt="Huile d'olive locale">
+                    <h3>Huile d'olive locale</h3>
+                </div>
+                <div class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.la-cuisine-au-quotidien.fr%2Fwp-content%2Fuploads%2F2021%2F09%2Fvinaigre-artisanal.jpg&f=1&nofb=1&ipt=5c3b0e" alt="Vinaigre artisanal">
+                    <h3>Vinaigre artisanal</h3>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="cart-overlay"></div>
+
+    <!-- Drawer Panier -->
+    <aside id="cart-drawer">
+
+        <div class="cart-header">
+            <h2>Mon panier</h2>
+            <button id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-items">
+            <div class="cart-item">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b" alt="Pommes Bio">
+                <div><h4>Pommes Bio</h4><p>3,50 €</p></div>
+            </div>
+            <div class="cart-item">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fassets.afcdn.com%2Frecipe%2F20200406%2F109475_w1024h768c1cx2318cy3375.jpg&f=1&nofb=1&ipt=89723cd0008f33269ab7931d2d1215860d19259ddec2cd8dc3d9763f12075812" alt="Pain de campagne">
+                <div><h4>Pain de campagne</h4><p>2,80 €</p></div>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="total"><span>Total :</span><strong>6,30 €</strong></div>
+            <button class="checkout-btn">Valider la commande</button>
+        </div>
+
+    </aside>
+
+</body>
+<script>
+    const cartBtn = document.getElementById("cart-btn");
+    const closeBtn = document.getElementById("close-cart");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const overlay = document.getElementById("cart-overlay");
+
+    cartBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        cartDrawer.classList.add("active");
+        overlay.classList.add("active");
+    });
+    closeBtn.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+    overlay.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+
+    document.getElementById("reset-filters").addEventListener("click", function () {
+        document.querySelectorAll(".filters input[type='number']").forEach(el => el.value = "");
+        document.querySelectorAll(".filters input[type='checkbox']").forEach(el => el.checked = false);
+    });
+</script>
+</html>
