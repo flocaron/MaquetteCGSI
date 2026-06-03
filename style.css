@@ -91,6 +91,27 @@ body{
     color:#4758D8;
 }
 
+/* RESPONSIVE NAVBAR */
+
+@media (max-width: 768px) {
+
+    .navbar{
+        flex-wrap:wrap;
+        padding:12px 16px;
+        gap:10px;
+    }
+
+    .logo{ order:1; flex:1; }
+
+    .nav-icons{ order:2; }
+
+    .search-container{
+        order:3;
+        width:100%;
+        max-width:100%;
+    }
+}
+
 /* HERO */
 
 .hero{
@@ -120,6 +141,34 @@ body{
     display:flex;
     gap:20px;
     flex-wrap:wrap;
+}
+
+@media (max-width: 768px) {
+
+    .hero{
+        padding:24px 16px;
+        min-height:auto;
+    }
+
+    .hero h1{
+        font-size:1.8rem;
+    }
+
+    .hero p{
+        font-size:1rem;
+        margin-bottom:24px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+        align-items:stretch;
+        gap:12px;
+    }
+
+    .btn{
+        text-align:center;
+        padding:16px 20px;
+    }
 }
 
 /* BUTTONS */
@@ -290,12 +339,33 @@ body{
 
 .cart-item{
     display:flex;
+    align-items:center;
     gap:15px;
 
     padding-bottom:15px;
     margin-bottom:15px;
 
     border-bottom:1px solid #EEF1FF;
+}
+
+.cart-item > div{
+    flex:1;
+}
+
+.remove-item{
+    border:none;
+    background:none;
+    color:#B91C1C;
+    cursor:pointer;
+    font-size:1rem;
+    padding:8px;
+    border-radius:8px;
+    transition:.2s;
+    flex-shrink:0;
+}
+
+.remove-item:hover{
+    background:#FFF5F5;
 }
 
 .cart-item img{
@@ -995,27 +1065,63 @@ body{
     flex-wrap:wrap;
 }
 
-#pomme .btn-primary{
+.product-actions .btn-primary{
     background:#3444B8;
     color:white;
     border:none;
-    padding:12px 18px;
-    border-radius:10px;
+    padding:16px 28px;
+    border-radius:12px;
     cursor:pointer;
     font-weight:bold;
+    font-size:1rem;
+    min-height:48px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:background .2s, transform .1s;
+    flex:1;
+    justify-content:center;
 }
 
-#pomme .btn-primary:hover{
+.product-actions .btn-primary:hover{
     background:#2A3699;
 }
 
-#pomme .btn-secondary{
+.product-actions .btn-primary:active{
+    transform:scale(0.98);
+}
+
+.product-actions .btn-secondary{
     background:white;
-    border:1px solid #5D6EEB;
+    border:2px solid #4758D8;
     color:#4758D8;
-    padding:12px 18px;
-    border-radius:10px;
+    padding:16px 28px;
+    border-radius:12px;
     cursor:pointer;
+    font-size:1rem;
+    font-weight:600;
+    min-height:48px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:background .2s, border-color .2s;
+    flex:1;
+    justify-content:center;
+}
+
+.product-actions .btn-secondary:hover{
+    background:#EEF1FF;
+    border-color:#3444B8;
+}
+
+@media (max-width:768px){
+    .product-actions{
+        flex-direction:column;
+    }
+    .product-actions .btn-primary,
+    .product-actions .btn-secondary{
+        width:100%;
+    }
 }
 
 /* META */
@@ -1042,6 +1148,73 @@ body{
     width: 100%;
     height: auto;
 
+}
+
+/* =========================
+   MODAL CONTACT VENDEUR
+========================= */
+
+.modal-backdrop{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    z-index:1000;
+}
+
+.modal-box{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    border-radius:16px;
+    padding:32px;
+    z-index:1001;
+    width:90%;
+    max-width:420px;
+    box-shadow:0 10px 40px rgba(0,0,0,.2);
+}
+
+.modal-box h3{
+    color:#4758D8;
+    margin-bottom:16px;
+    font-size:1.2rem;
+}
+
+.modal-box p{
+    margin-bottom:10px;
+    color:#1F2A44;
+    line-height:1.5;
+}
+
+.modal-note{
+    color:#6B7A86;
+    font-size:0.9rem;
+    margin-top:16px;
+    border-top:1px solid #EEF1FF;
+    padding-top:12px;
+}
+
+.modal-close{
+    position:absolute;
+    top:16px;
+    right:16px;
+    border:none;
+    background:none;
+    font-size:1.4rem;
+    cursor:pointer;
+    color:#4A5568;
+    line-height:1;
+    padding:4px 8px;
+    border-radius:6px;
+}
+
+.modal-close:hover{
+    background:#F0F0F0;
+}
+
+[hidden]{
+    display:none !important;
 }
 
 /* =========================

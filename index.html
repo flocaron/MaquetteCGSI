@@ -15,15 +15,15 @@
         <nav class="navbar">
 
             <div class="logo">
-                <a href="index.html" title="Accueil">🌱 QuartierCourt</a>
+                <a href="index.html" title="Accueil"><span aria-hidden="true">🌱</span> QuartierCourt</a>
             </div>
 
-            <div class="search-container">
-                <input type="search" aria-label="Rechercher un produit" placeholder="Rechercher un produit...">
-                <button>
-                    <i class="fas fa-search"></i>
+            <form class="search-container" role="search" action="catalogue.html" method="get">
+                <input type="search" name="q" aria-label="Rechercher un produit" placeholder="Rechercher un produit..." minlength="2">
+                <button type="submit" aria-label="Lancer la recherche">
+                    <i class="fas fa-search" aria-hidden="true"></i>
                 </button>
-            </div>
+            </form>
 
             <div class="nav-icons">
                 <a href="map.html" aria-label="Voir la carte">
@@ -80,27 +80,37 @@
         <div class="cart-header">
             <h2>Mon panier</h2>
 
-            <button id="close-cart">
-                <i class="fas fa-times"></i>
+            <button id="close-cart" aria-label="Fermer le panier">
+                <i class="fas fa-times" aria-hidden="true"></i>
             </button>
         </div>
 
         <div class="cart-items">
 
+            <p id="cart-empty" style="display:none;text-align:center;color:#6B7A86;padding:40px 0;">
+                Votre panier est vide.
+            </p>
+
             <div class="cart-item">
-                <img src="images/apple-6757468_1280.jpg" alt="">
+                <img src="images/apple-6757468_1280.jpg" alt="Pommes Bio">
                 <div>
                     <h4>Pommes Bio</h4>
                     <p>3,50 €</p>
                 </div>
+                <button class="remove-item" aria-label="Retirer Pommes Bio du panier">
+                    <i class="fas fa-trash" aria-hidden="true"></i>
+                </button>
             </div>
 
             <div class="cart-item">
-                <img src="images/bread-2702292_1280.jpg" alt="">
+                <img src="images/bread-2702292_1280.jpg" alt="Pain de campagne">
                 <div>
                     <h4>Pain de campagne</h4>
                     <p>2,80 €</p>
                 </div>
+                <button class="remove-item" aria-label="Retirer Pain de campagne du panier">
+                    <i class="fas fa-trash" aria-hidden="true"></i>
+                </button>
             </div>
 
         </div>
@@ -120,9 +130,27 @@
 
     </aside>
 
-</body>
-
 <script>
+
+    function showToast(msg) {
+        const existing = document.querySelector('.toast');
+        if (existing) existing.remove();
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+    }
+
+    function updateCartEmpty() {
+        const items = document.querySelectorAll('.cart-item');
+        const emptyMsg = document.getElementById('cart-empty');
+        const footer = document.querySelector('.cart-footer');
+        emptyMsg.style.display = items.length === 0 ? 'block' : 'none';
+        footer.style.display = items.length === 0 ? 'none' : 'block';
+    }
 
     const cartBtn = document.getElementById("cart-btn");
     const closeBtn = document.getElementById("close-cart");
@@ -131,7 +159,6 @@
 
     cartBtn.addEventListener("click", (e) => {
         e.preventDefault();
-
         cartDrawer.classList.add("active");
         overlay.classList.add("active");
     });
@@ -146,6 +173,21 @@
         overlay.classList.remove("active");
     });
 
+    document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const itemName = btn.closest('.cart-item').querySelector('h4').textContent;
+            btn.closest('.cart-item').remove();
+            updateCartEmpty();
+            showToast(itemName + ' retiré du panier');
+        });
+    });
+
+    document.querySelector('.checkout-btn').addEventListener('click', () => {
+        showToast('Commande en cours de traitement…');
+    });
+
 </script>
+
+</body>
 
 </html>
