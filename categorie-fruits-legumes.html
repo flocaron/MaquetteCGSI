@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quartier Circuit Court</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <a href="index.html">🌱 QuartierCourt</a>
+            </div>
+
+            <div class="search-container">
+                <input type="text" placeholder="Rechercher un produit...">
+                <button>
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <div class="nav-icons">
+                <a href="map.html">
+                    <i class="fas fa-map"></i>
+                </a>
+
+                <a href="#" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+
+                <a href="profil.html">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+
+                <a href="admin.html">
+                    <i class="fas fa-user-shield"></i>
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="catalogue-layout">
+
+        <!-- FILTRES GAUCHE -->
+        <aside class="filters">
+
+            <h2>Filtres</h2>
+
+            <!-- PRIX -->
+            <div class="filter-block">
+                <h3>Prix</h3>
+
+                <label>Min (€)</label>
+                <input type="number" placeholder="0">
+
+                <label>Max (€)</label>
+                <input type="number" placeholder="20">
+            </div>
+
+            <!-- TYPE -->
+            <div class="filter-block">
+                <h3>Type</h3>
+
+                <label><input type="checkbox"> Bio</label>
+                <label><input type="checkbox"> Local</label>
+                <label><input type="checkbox"> Saison</label>
+            </div>
+
+            <!-- VENDEUR -->
+            <div class="filter-block">
+                <h3>Vendeur</h3>
+
+                <label><input type="checkbox"> Producteur</label>
+                <label><input type="checkbox"> Particulier</label>
+                <label><input type="checkbox"> Coopérative</label>
+            </div>
+
+            <button class="apply-filters">
+                Appliquer
+            </button>
+
+        </aside>
+
+        <!-- CONTENU -->
+        <section class="products">
+
+            <h1>Fruits & Légumes</h1>
+
+            <p class="subtitle">
+                Produits frais issus des producteurs locaux du quartier
+            </p>
+
+            <div class="grid-categories">
+
+                <a href="produit-pommes-bio.html" class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b">
+                    <h3>Pommes Bio</h3> 
+                </a>
+
+                <a href="produit-tomates-anciennes.html" class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lesjardinsdangelique.com%2Fwp-content%2Fuploads%2F2024%2F06%2F1719702790_guide-pratique-selection-des-meilleures-varietes-de-tomates-anciennes-et-conseils-pour-une-culture-reussie.jpg&f=1&nofb=1&ipt=0f6564c916d65f2dedc93a46dbbc0e8ae60a800d7cab9d6f133461478422cca2">
+                    <h3>Tomates anciennes</h3>
+                </a>
+
+                <a href="produit-carottes-fraiches.html" class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic.vecteezy.com%2Fti%2Fphotos-gratuite%2Fp2%2F20164193-carotte-fraiche-en-fond-d-ecran-plein-ecran-et-fond-d-ecran-gratuit-photo.jpg&f=1&nofb=1&ipt=99c2a16e58b2cb16d416b9b43d736cfa3b8301932f5916355724ef29c6d101ea">
+                    <h3>Carottes fraîches</h3>
+                </a>
+
+                <div class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.ladepeche.fr%2Fapi%2Fv1%2Fimages%2Fview%2F63cc9fbac20c235f1024884c%2Flarge%2Fimage.jpg%3Fv%3D1&f=1&nofb=1&ipt=3c406437f382681587406ef126b7d0f0c49240ea9a4aace3b19bcde69d918cb6">
+                    <h3>Salade du jardin</h3>
+                </div>
+
+                <div class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fprd2-bone-image.s3-website-eu-west-1.amazonaws.com%2FCAC%2Fvar%2Fcui%2Fstorage%2Fimages%2Feditos%2Fcourgette%2F1088246-1-fre-FR%2Fcourgette.jpg&f=1&nofb=1&ipt=554dfabeec7a1e73448685c27b43d5f3dd47279c372f0a3a60bcbc512b8afc51">
+                    <h3>Courgettes locales</h3>
+                </div>
+
+                <div class="card">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.fresh.fr%2Fwp-content%2Fuploads%2F2021%2F09%2Ffraise-1791x1080.jpg&f=1&nofb=1&ipt=c6fe50a3035305370bc522ecbd94223444502ca765468f92716c317af18676cc">
+                    <h3>Fraises de saison</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="cart-overlay"></div>
+
+    <!-- Drawer Panier -->
+    <aside id="cart-drawer">
+
+        <div class="cart-header">
+            <h2>Mon panier</h2>
+
+            <button id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-items">
+
+            <div class="cart-item">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b" alt="">
+                <div>
+                    <h4>Pommes Bio</h4>
+                    <p>3,50 €</p>
+                </div>
+            </div>
+
+            <div class="cart-item">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fassets.afcdn.com%2Frecipe%2F20200406%2F109475_w1024h768c1cx2318cy3375.jpg&f=1&nofb=1&ipt=89723cd0008f33269ab7931d2d1215860d19259ddec2cd8dc3d9763f12075812" alt="">
+                <div>
+                    <h4>Pain de campagne</h4>
+                    <p>2,80 €</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cart-footer">
+
+            <div class="total">
+                <span>Total :</span>
+                <strong>6,30 €</strong>
+            </div>
+
+            <button class="checkout-btn">
+                Valider la commande
+            </button>
+
+        </div>
+
+    </aside>
+
+</body>
+
+<script>
+
+    const cartBtn = document.getElementById("cart-btn");
+    const closeBtn = document.getElementById("close-cart");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const overlay = document.getElementById("cart-overlay");
+
+    cartBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        cartDrawer.classList.add("active");
+        overlay.classList.add("active");
+    });
+
+    closeBtn.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+
+    overlay.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+
+</script>
+
+</html>

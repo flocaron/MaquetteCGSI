@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quartier Circuit Court</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <a href="index.html">🌱 QuartierCourt</a>
+            </div>
+
+            <div class="search-container">
+                <input type="text" placeholder="Rechercher un produit...">
+                <button>
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <div class="nav-icons">
+                <a href="map.html">
+                    <i class="fas fa-map"></i>
+                </a>
+
+                <a href="#" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+
+                <a href="profil.html">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+
+                <a href="admin.html">
+                    <i class="fas fa-user-shield"></i>
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="catalogue">
+
+        <h1>Catalogue</h1>
+
+        <div class="grid-categories">
+
+            <a href="categorie-fruits-legumes.html" class="card">
+                <img src="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Flecahier.com%2Fwp-content%2Fuploads%2F2015%2F03%2Fcolorful-fruits-and-vegetables.jpg&f=1&nofb=1&ipt=26252b782e880b0c410238e525de5416ff02bd59689a5cdfe34250bd626ce13a" alt="">
+                <h3>Fruits & Légumes</h3>
+            </a>
+
+            <a href="categorie-produits-laitiers.html" class="card">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.fitadium.com%2Ffstrz%2Fr%2Fs%2Fwww.fitadium.com%2Fconseils%2Fwp-content%2Fuploads%2F2020%2F05%2Fles-produits-laitiers.jpg&f=1&nofb=1&ipt=b14f0bb86508faf79ddd759df66896ffd60ce06151c5f2ee3de283a59db6a131" alt="">
+                <h3>Produits Laitiers</h3>
+            </a>
+
+            <a href="categorie-boulangerie.html" class="card">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.pinimg.com%2Foriginals%2Ff9%2F7b%2Fc6%2Ff97bc62f53c513d24804226af0d31b18.jpg&f=1&nofb=1&ipt=618b42699c0e56ad347441f7da82b0716d0741074161ba8a6e89a0d309e17f5b" alt="">
+                <h3>Boulangerie</h3>
+            </a>
+
+            <a href="categorie-boissons.html" class="card">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.natureo-bio.fr%2Fwp-content%2Fuploads%2F2017%2F07%2FBoissons-Bio-Diapo1-min.jpg&f=1&nofb=1&ipt=b6b7568bdbd02d6b7b6f79c1a57048568e9aa0fbdfd1754bd28bb5684976a223" alt="">
+                <h3>Boissons</h3>
+            </a>
+
+            <a href="categorie-viandes.html" class="card">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.expondo.fr%2Finspirations%2Fwp-content%2Fuploads%2F2021%2F08%2Fmeat-red-or-white.jpg&f=1&nofb=1&ipt=83b012b372faceb4548468e47f6a8743b51dfcf0708f711242ebe639787e6bc2" alt="">
+                <h3>Viandes</h3>
+            </a>
+
+            <a href="categorie-epicerie.html" class="card">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.epiceriebonnemaison.com%2Fwp-content%2Fuploads%2F2023%2F02%2FEpicerie-du-terroir-Epicerie-fine-75018-boutique-petitscommerces.fr_-scaled-1.jpg&f=1&nofb=1&ipt=d7dbe16b392a80b6a4b5c75f28a47f56a49cd7e60244aa80dd6e0252407c77f2" alt="">
+                <h3>Épicerie</h3>
+            </a>
+
+        </div>
+
+    </main>
+<!-- Overlay -->
+    <div id="cart-overlay"></div>
+
+    <!-- Drawer Panier -->
+    <aside id="cart-drawer">
+
+        <div class="cart-header">
+            <h2>Mon panier</h2>
+
+            <button id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-items">
+
+            <div class="cart-item">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b" alt="">
+                <div>
+                    <h4>Pommes Bio</h4>
+                    <p>3,50 €</p>
+                </div>
+            </div>
+
+            <div class="cart-item">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fassets.afcdn.com%2Frecipe%2F20200406%2F109475_w1024h768c1cx2318cy3375.jpg&f=1&nofb=1&ipt=89723cd0008f33269ab7931d2d1215860d19259ddec2cd8dc3d9763f12075812" alt="">
+                <div>
+                    <h4>Pain de campagne</h4>
+                    <p>2,80 €</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cart-footer">
+
+            <div class="total">
+                <span>Total :</span>
+                <strong>6,30 €</strong>
+            </div>
+
+            <button class="checkout-btn">
+                Valider la commande
+            </button>
+
+        </div>
+
+    </aside>
+
+</body>
+
+<script>
+
+    const cartBtn = document.getElementById("cart-btn");
+    const closeBtn = document.getElementById("close-cart");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const overlay = document.getElementById("cart-overlay");
+
+    cartBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        cartDrawer.classList.add("active");
+        overlay.classList.add("active");
+    });
+
+    closeBtn.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+
+    overlay.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+
+</script>
+
+</html>

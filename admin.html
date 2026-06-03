@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quartier Circuit Court</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <a href="index.html">🌱 QuartierCourt</a>
+            </div>
+
+            <div class="search-container">
+                <input type="text" placeholder="Rechercher un produit...">
+                <button>
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <div class="nav-icons">
+                <a href="map.html">
+                    <i class="fas fa-map"></i>
+                </a>
+
+                <a href="#" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+
+                <a href="profil.html">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+
+                <a href="admin.html">
+                    <i class="fas fa-user-shield"></i>
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="admin-page">
+
+        <div class="admin-header">
+            <h1><i class="fas fa-user-shield"></i> Administration QuartierCourt</h1>
+            <p>
+                Supervision de la plateforme de circuits courts du quartier.
+            </p>
+        </div>
+
+        <!-- STATISTIQUES -->
+
+        <section class="admin-stats">
+
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>12</h3>
+                <p>Groupes</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-box"></i>
+                <h3>145</h3>
+                <p>Produits</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <h3>18</h3>
+                <p>Avis signalés</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-scale-balanced"></i>
+                <h3>4</h3>
+                <p>Litiges ouverts</p>
+            </div>
+
+        </section>
+
+        <!-- SUPERVISION -->
+
+        <section class="admin-section">
+
+            <h2>
+                <i class="fas fa-chart-line"></i>
+                Supervision de la plateforme
+            </h2>
+
+            <div class="admin-grid">
+
+                <div class="admin-panel">
+
+                    <h3>Groupes d'achat</h3>
+
+                    <ul>
+                        <li>🥕 Groupe Bio Centre</li>
+                        <li>🍞 Pain du Quartier</li>
+                        <li>🧀 Produits Fermiers</li>
+                        <li>🍎 Consommation Locale</li>
+                    </ul>
+
+                    <button class="admin-btn">
+                        Gérer les groupes
+                    </button>
+
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Catégories</h3>
+
+                    <ul>
+                        <li>Fruits & Légumes</li>
+                        <li>Boulangerie</li>
+                        <li>Produits Laitiers</li>
+                        <li>Miels & Confitures</li>
+                    </ul>
+
+                    <button class="admin-btn">
+                        Modifier les catégories
+                    </button>
+
+                </div>
+
+                <div class="admin-panel">
+
+                    <h3>Produits récents</h3>
+
+                    <ul>
+                        <li>Pommes Bio</li>
+                        <li>Pain de campagne</li>
+                        <li>Miel local</li>
+                        <li>Fromage fermier</li>
+                    </ul>
+
+                    <button class="admin-btn">
+                        Voir le catalogue
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MODERATION -->
+
+        <section class="admin-section">
+
+            <h2>
+                <i class="fas fa-star-half-stroke"></i>
+                Modération des avis
+            </h2>
+
+            <div class="review-moderation">
+
+                <div class="review-admin-card">
+
+                    <div class="review-top">
+                        <strong>Pommes Bio</strong>
+                        <span>⭐ 1/5</span>
+                    </div>
+
+                    <p>
+                        Produit arrivé abîmé, vendeur difficile à joindre.
+                    </p>
+
+                    <div class="review-actions">
+                        <button class="approve-btn">
+                            Valider
+                        </button>
+
+                        <button class="delete-btn">
+                            Supprimer
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="review-admin-card">
+
+                    <div class="review-top">
+                        <strong>Pain de campagne</strong>
+                        <span>⭐ 5/5</span>
+                    </div>
+
+                    <p>
+                        Excellent produit, je recommande fortement.
+                    </p>
+
+                    <div class="review-actions">
+                        <button class="approve-btn">
+                            Valider
+                        </button>
+
+                        <button class="delete-btn">
+                            Supprimer
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LITIGES -->
+
+        <section class="admin-section">
+
+            <h2>
+                <i class="fas fa-scale-balanced"></i>
+                Gestion des litiges
+            </h2>
+
+            <div class="litiges-list">
+
+                <div class="litige-card">
+
+                    <h3>Commande #2458</h3>
+
+                    <p><strong>Acheteur :</strong> Sophie Martin</p>
+                    <p><strong>Vendeur :</strong> Ferme du Parc</p>
+                    <p><strong>Motif :</strong> Produit non conforme.</p>
+
+                    <div class="litige-actions">
+                        <button class="admin-btn">
+                            Examiner
+                        </button>
+
+                        <button class="resolve-btn">
+                            Résoudre
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="litige-card">
+
+                    <h3>Commande #2463</h3>
+
+                    <p><strong>Acheteur :</strong> Thomas Leroy</p>
+                    <p><strong>Vendeur :</strong> Boulangerie Locale</p>
+                    <p><strong>Motif :</strong> Livraison incomplète.</p>
+
+                    <div class="litige-actions">
+                        <button class="admin-btn">
+                            Examiner
+                        </button>
+
+                        <button class="resolve-btn">
+                            Résoudre
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Overlay -->
+    <div id="cart-overlay"></div>
+
+    <!-- Drawer Panier -->
+    <aside id="cart-drawer">
+
+        <div class="cart-header">
+            <h2>Mon panier</h2>
+
+            <button id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-items">
+
+            <div class="cart-item">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b"
+                    alt="">
+                <div>
+                    <h4>Pommes Bio</h4>
+                    <p>3,50 €</p>
+                </div>
+            </div>
+
+            <div class="cart-item">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fassets.afcdn.com%2Frecipe%2F20200406%2F109475_w1024h768c1cx2318cy3375.jpg&f=1&nofb=1&ipt=89723cd0008f33269ab7931d2d1215860d19259ddec2cd8dc3d9763f12075812"
+                    alt="">
+                <div>
+                    <h4>Pain de campagne</h4>
+                    <p>2,80 €</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cart-footer">
+
+            <div class="total">
+                <span>Total :</span>
+                <strong>6,30 €</strong>
+            </div>
+
+            <button class="checkout-btn">
+                Valider la commande
+            </button>
+
+        </div>
+
+    </aside>
+
+</body>
+
+<script>
+
+    const cartBtn = document.getElementById("cart-btn");
+    const closeBtn = document.getElementById("close-cart");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const overlay = document.getElementById("cart-overlay");
+
+    cartBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        cartDrawer.classList.add("active");
+        overlay.classList.add("active");
+    });
+
+    closeBtn.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+
+    overlay.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+
+</script>
+
+</html>

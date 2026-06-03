@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quartier Circuit Court</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <a href="index.html">🌱 QuartierCourt</a>
+            </div>
+
+            <div class="search-container">
+                <input type="text" placeholder="Rechercher un produit...">
+                <button>
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <div class="nav-icons">
+                <a href="map.html">
+                    <i class="fas fa-map"></i>
+                </a>
+
+                <a href="#" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+
+                <a href="profil.html">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+
+                <a href="admin.html">
+                    <i class="fas fa-user-shield"></i>
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="map-page">
+
+        <h1>Catalogue Interactifs</h1>
+
+        <div class="map-card">
+            <div class="map-wrapper">
+
+                <div id="map"></div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Overlay -->
+    <div id="cart-overlay"></div>
+
+    <!-- Drawer Panier -->
+    <aside id="cart-drawer">
+
+        <div class="cart-header">
+            <h2>Mon panier</h2>
+
+            <button id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-items">
+
+            <div class="cart-item">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b" alt="">
+                <div>
+                    <h4>Pommes Bio</h4>
+                    <p>3,50 €</p>
+                </div>
+            </div>
+
+            <div class="cart-item">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fassets.afcdn.com%2Frecipe%2F20200406%2F109475_w1024h768c1cx2318cy3375.jpg&f=1&nofb=1&ipt=89723cd0008f33269ab7931d2d1215860d19259ddec2cd8dc3d9763f12075812" alt="">
+                <div>
+                    <h4>Pain de campagne</h4>
+                    <p>2,80 €</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cart-footer">
+
+            <div class="total">
+                <span>Total :</span>
+                <strong>6,30 €</strong>
+            </div>
+
+            <button class="checkout-btn">
+                Valider la commande
+            </button>
+
+        </div>
+
+    </aside>
+
+</body>
+
+<script>
+
+    const cartBtn = document.getElementById("cart-btn");
+    const closeBtn = document.getElementById("close-cart");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const overlay = document.getElementById("cart-overlay");
+
+    cartBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        cartDrawer.classList.add("active");
+        overlay.classList.add("active");
+    });
+
+    closeBtn.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+
+    overlay.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+
+    const articles = [
+        {
+            nom: "Pommes Bio",
+            categorie: "Fruits",
+            image: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b",
+            coords: [50.6112, 3.1410]
+        },
+        {
+            nom: "Pain de campagne",
+            categorie: "Boulangerie",
+            image: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fassets.afcdn.com%2Frecipe%2F20200406%2F109475_w1024h768c1cx2318cy3375.jpg&f=1&nofb=1&ipt=89723cd0008f33269ab7931d2d1215860d19259ddec2cd8dc3d9763f12075812",
+            coords: [50.6089, 3.1302]
+        },
+        {
+            nom: "Fromage fermier",
+            categorie: "Laitier",
+            image: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ffromageriecamille.fr%2Fwp-content%2Fuploads%2F2023%2F05%2FIMG_0073_1-scaled.jpg&f=1&nofb=1&ipt=cf8d1c98ed37ed7f175e5717079c744734bc105a412ff78ab280ec365e355e13",
+            coords: [50.6125, 3.1255]
+        }
+    ];
+
+    const icons = {
+        Fruits: "🍎",
+        Boulangerie: "🥖",
+        Laitier: "🧀"
+    };
+
+    const map = L.map('map').setView([50.609987, 3.134949], 15);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    articles.forEach(article => {
+
+        L.marker(article.coords, {
+            icon: L.divIcon({
+                className: "custom-pin",
+                html: `
+                    <div class="pin-wrapper">
+                        <div class="pin-head">
+                            <img src="${article.image}" />
+                        </div>
+                        <div class="pin-point"></div>
+                    </div>
+                `,
+                iconSize: [40, 50],
+                iconAnchor: [20, 50]
+            })
+        })
+            .addTo(map)
+            .bindPopup(`
+            <div style="text-align:center; width:150px;">
+                <img src="${article.image}" style="height:100px; aspect-ratio:initial; border-radius:8px;" />
+                <h4 style="margin:8px 0 4px;">${icons[article.categorie] || "📦"} ${article.nom}</h4>
+                <p style="margin:0; font-size:12px; color:#666;">
+                    ${article.categorie}
+                </p>
+            </div>
+        `);
+    });
+
+    const meIcon = L.divIcon({
+        className: "me-pin",
+        html: `
+        <div class="me-wrapper">
+            <div class="me-label">Moi</div>
+            <div class="me-head"></div>
+            <div class="me-point"></div>
+        </div>
+    `,
+        iconSize: [60, 60],
+        iconAnchor: [30, 60]
+    });
+
+    const center = [50.609987, 3.134949];
+
+    L.marker(center, { icon: meIcon })
+        .addTo(map);
+
+
+    document.querySelector(".leaflet-bottom.leaflet-right").style.display = "none"
+
+    const wrapper = document.getElementById("map-wrapper");
+    const resizer = document.getElementById("map-resizer");
+
+    let isResizing = false;
+
+    resizer.addEventListener("mousedown", (e) => {
+        isResizing = true;
+        document.body.style.userSelect = "none";
+    });
+
+    document.addEventListener("mousemove", (e) => {
+        if (!isResizing) return;
+
+        const rect = wrapper.getBoundingClientRect();
+
+        const newHeight = e.clientY - rect.top;
+
+        if (newHeight > 200 && newHeight < 700) {
+            wrapper.style.height = newHeight + "px";
+
+            // important pour Leaflet
+            setTimeout(() => {
+                window.dispatchEvent(new Event("resize"));
+            }, 100);
+        }
+    });
+
+    document.addEventListener("mouseup", () => {
+        isResizing = false;
+        document.body.style.userSelect = "auto";
+    });
+
+</script>
+
+</html>
