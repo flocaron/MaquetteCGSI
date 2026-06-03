@@ -19,27 +19,27 @@
             </div>
 
             <div class="search-container">
-                <input type="text" placeholder="Rechercher un produit...">
+                <input type="search" aria-label="Rechercher un produit" placeholder="Rechercher un produit...">
                 <button>
                     <i class="fas fa-search"></i>
                 </button>
             </div>
 
             <div class="nav-icons">
-                <a href="map.html" title="Carte">
-                    <i class="fas fa-map"></i>
+                <a href="map.html" aria-label="Voir la carte">
+                    <i class="fas fa-map" aria-hidden="true"></i>
                 </a>
 
-                <a href="#" id="cart-btn" title="Panier">
-                    <i class="fas fa-shopping-cart"></i>
+                <a href="#" id="cart-btn" aria-label="Ouvrir le panier">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                 </a>
 
-                <a href="profil.html" title="Profil">
-                    <i class="fas fa-user-circle"></i>
+                <a href="profil.html" aria-label="Mon profil">
+                    <i class="fas fa-user-circle" aria-hidden="true"></i>
                 </a>
 
-                <a href="admin.html" title="Administration">
-                    <i class="fas fa-user-shield"></i>
+                <a href="admin.html" aria-label="Administration">
+                    <i class="fas fa-user-shield" aria-hidden="true"></i>
                 </a>
             </div>
 
@@ -56,56 +56,61 @@
                 Organisez un achat collectif dans votre quartier pour réduire les coûts et favoriser le local.
             </p>
 
-            <form>
+            <form id="form-groupe" novalidate>
 
                 <div class="form-group">
 
-                    <label>Nom du groupe</label>
+                    <label for="nom-groupe">Nom du groupe *</label>
 
-                    <input type="text" placeholder="Ex : Fruits bio du quartier">
+                    <input type="text" id="nom-groupe" name="nom" required aria-required="true"
+                           placeholder="Ex : Fruits bio du quartier">
+                    <span class="field-error" id="err-nom-groupe" role="alert" hidden>Merci de saisir un nom de groupe.</span>
 
                 </div>
 
                 <div class="form-group">
 
-                    <label>Description</label>
+                    <label for="description-groupe">Description</label>
 
-                    <textarea rows="5" placeholder="Objectif du groupe, produits concernés..."></textarea>
+                    <textarea id="description-groupe" name="description" rows="5"
+                              placeholder="Objectif du groupe, produits concernés..."></textarea>
 
                 </div>
 
                 <div class="two-columns">
 
                     <div class="form-group">
-
-                        <label>Date limite de commande</label>
-
-                        <input type="date">
-
+                        <label for="date-commande">Date limite de commande *</label>
+                        <input type="date" id="date-commande" name="date-limite" required aria-required="true">
+                        <span class="field-error" id="err-date-groupe" role="alert" hidden>Merci de choisir une date limite.</span>
                     </div>
 
                     <div class="form-group">
-
-                        <label>Lieu de retrait</label>
-
-                        <input type="text" placeholder="Ex : Place du marché">
-
+                        <label for="lieu-groupe">Lieu de retrait</label>
+                        <input type="text" id="lieu-groupe" name="lieu" placeholder="Ex : Place du marché">
                     </div>
 
                 </div>
 
                 <div class="form-group">
 
-                    <label>Budget estimé (optionnel)</label>
+                    <label for="budget-groupe">Budget estimé (optionnel)</label>
 
-                    <input type="number" placeholder="Ex : 50 €">
+                    <input type="number" id="budget-groupe" name="budget" placeholder="Ex : 50" min="0">
+                    <small class="field-hint">En euros — laissez vide si pas de budget défini.</small>
 
                 </div>
 
-                <button class="submit-btn">
-                    <i class="fas fa-users"></i>
-                    Créer le groupe
-                </button>
+                <div class="form-actions">
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-users" aria-hidden="true"></i>
+                        Créer le groupe
+                    </button>
+
+                    <a href="index.html" class="btn-cancel">Annuler</a>
+
+                </div>
 
             </form>
 
@@ -187,6 +192,42 @@
         cartDrawer.classList.remove("active");
         overlay.classList.remove("active");
     });
+
+    /* --- Validation formulaire groupe --- */
+    document.getElementById("form-groupe").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const champs = [
+            { id: "nom-groupe",    errId: "err-nom-groupe",   msg: "Merci de saisir un nom de groupe." },
+            { id: "date-commande", errId: "err-date-groupe",  msg: "Merci de choisir une date limite." }
+        ];
+        let valid = true;
+        champs.forEach(function (c) {
+            const el  = document.getElementById(c.id);
+            const err = document.getElementById(c.errId);
+            if (!el.value.trim()) {
+                valid = false;
+                err.hidden = false;
+                el.setAttribute("aria-invalid", "true");
+                el.focus();
+            } else {
+                err.hidden = true;
+                el.removeAttribute("aria-invalid");
+            }
+        });
+        if (valid) { showToast("✅ Votre groupe a bien été créé !"); }
+    });
+
+    function showToast(msg) {
+        const existing = document.querySelector(".toast");
+        if (existing) existing.remove();
+        const t = document.createElement("div");
+        t.className = "toast";
+        t.setAttribute("role", "status");
+        t.setAttribute("aria-live", "polite");
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function () { t.remove(); }, 4000);
+    }
 
 </script>
 

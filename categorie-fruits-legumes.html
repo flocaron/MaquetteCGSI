@@ -19,27 +19,27 @@
             </div>
 
             <div class="search-container">
-                <input type="text" placeholder="Rechercher un produit...">
+                <input type="search" aria-label="Rechercher un produit" placeholder="Rechercher un produit...">
                 <button>
                     <i class="fas fa-search"></i>
                 </button>
             </div>
 
             <div class="nav-icons">
-                <a href="map.html" title="Carte">
-                    <i class="fas fa-map"></i>
+                <a href="map.html" aria-label="Voir la carte">
+                    <i class="fas fa-map" aria-hidden="true"></i>
                 </a>
 
-                <a href="#" id="cart-btn" title="Panier">
-                    <i class="fas fa-shopping-cart"></i>
+                <a href="#" id="cart-btn" aria-label="Ouvrir le panier">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                 </a>
 
-                <a href="profil.html" title="Profil">
-                    <i class="fas fa-user-circle"></i>
+                <a href="profil.html" aria-label="Mon profil">
+                    <i class="fas fa-user-circle" aria-hidden="true"></i>
                 </a>
 
-                <a href="admin.html" title="Administration">
-                    <i class="fas fa-user-shield"></i>
+                <a href="admin.html" aria-label="Administration">
+                    <i class="fas fa-user-shield" aria-hidden="true"></i>
                 </a>
             </div>
 
@@ -57,11 +57,11 @@
             <div class="filter-block">
                 <h3>Prix</h3>
 
-                <label>Min (€)</label>
-                <input type="number" placeholder="0">
+                <label for="prix-min">Min (€)</label>
+                <input type="number" id="prix-min" placeholder="0" min="0">
 
-                <label>Max (€)</label>
-                <input type="number" placeholder="20">
+                <label for="prix-max">Max (€)</label>
+                <input type="number" id="prix-max" placeholder="20" min="0">
             </div>
 
             <!-- TYPE -->
@@ -83,7 +83,11 @@
             </div>
 
             <button class="apply-filters">
-                Appliquer
+                Appliquer les filtres
+            </button>
+
+            <button type="button" class="reset-filters" id="reset-filters">
+                Réinitialiser les filtres
             </button>
 
         </aside>
@@ -100,32 +104,32 @@
             <div class="grid-categories">
 
                 <a href="produit-pommes-bio.html" class="card">
-                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b" alt="Pommes Bio">
                     <h3>Pommes Bio</h3> 
                 </a>
 
                 <a href="produit-tomates-anciennes.html" class="card">
-                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lesjardinsdangelique.com%2Fwp-content%2Fuploads%2F2024%2F06%2F1719702790_guide-pratique-selection-des-meilleures-varietes-de-tomates-anciennes-et-conseils-pour-une-culture-reussie.jpg&f=1&nofb=1&ipt=0f6564c916d65f2dedc93a46dbbc0e8ae60a800d7cab9d6f133461478422cca2">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lesjardinsdangelique.com%2Fwp-content%2Fuploads%2F2024%2F06%2F1719702790_guide-pratique-selection-des-meilleures-varietes-de-tomates-anciennes-et-conseils-pour-une-culture-reussie.jpg&f=1&nofb=1&ipt=0f6564c916d65f2dedc93a46dbbc0e8ae60a800d7cab9d6f133461478422cca2" alt="Tomates anciennes">
                     <h3>Tomates anciennes</h3>
                 </a>
 
                 <a href="produit-carottes-fraiches.html" class="card">
-                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic.vecteezy.com%2Fti%2Fphotos-gratuite%2Fp2%2F20164193-carotte-fraiche-en-fond-d-ecran-plein-ecran-et-fond-d-ecran-gratuit-photo.jpg&f=1&nofb=1&ipt=99c2a16e58b2cb16d416b9b43d736cfa3b8301932f5916355724ef29c6d101ea">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic.vecteezy.com%2Fti%2Fphotos-gratuite%2Fp2%2F20164193-carotte-fraiche-en-fond-d-ecran-plein-ecran-et-fond-d-ecran-gratuit-photo.jpg&f=1&nofb=1&ipt=99c2a16e58b2cb16d416b9b43d736cfa3b8301932f5916355724ef29c6d101ea" alt="Carottes fraîches">
                     <h3>Carottes fraîches</h3>
                 </a>
 
                 <div class="card">
-                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.ladepeche.fr%2Fapi%2Fv1%2Fimages%2Fview%2F63cc9fbac20c235f1024884c%2Flarge%2Fimage.jpg%3Fv%3D1&f=1&nofb=1&ipt=3c406437f382681587406ef126b7d0f0c49240ea9a4aace3b19bcde69d918cb6">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.ladepeche.fr%2Fapi%2Fv1%2Fimages%2Fview%2F63cc9fbac20c235f1024884c%2Flarge%2Fimage.jpg%3Fv%3D1&f=1&nofb=1&ipt=3c406437f382681587406ef126b7d0f0c49240ea9a4aace3b19bcde69d918cb6" alt="Salade du jardin">
                     <h3>Salade du jardin</h3>
                 </div>
 
                 <div class="card">
-                    <img src="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fprd2-bone-image.s3-website-eu-west-1.amazonaws.com%2FCAC%2Fvar%2Fcui%2Fstorage%2Fimages%2Feditos%2Fcourgette%2F1088246-1-fre-FR%2Fcourgette.jpg&f=1&nofb=1&ipt=554dfabeec7a1e73448685c27b43d5f3dd47279c372f0a3a60bcbc512b8afc51">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fprd2-bone-image.s3-website-eu-west-1.amazonaws.com%2FCAC%2Fvar%2Fcui%2Fstorage%2Fimages%2Feditos%2Fcourgette%2F1088246-1-fre-FR%2Fcourgette.jpg&f=1&nofb=1&ipt=554dfabeec7a1e73448685c27b43d5f3dd47279c372f0a3a60bcbc512b8afc51" alt="Courgettes locales">
                     <h3>Courgettes locales</h3>
                 </div>
 
                 <div class="card">
-                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.fresh.fr%2Fwp-content%2Fuploads%2F2021%2F09%2Ffraise-1791x1080.jpg&f=1&nofb=1&ipt=c6fe50a3035305370bc522ecbd94223444502ca765468f92716c317af18676cc">
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.fresh.fr%2Fwp-content%2Fuploads%2F2021%2F09%2Ffraise-1791x1080.jpg&f=1&nofb=1&ipt=c6fe50a3035305370bc522ecbd94223444502ca765468f92716c317af18676cc" alt="Fraises de saison">
                     <h3>Fraises de saison</h3>
                 </div>
 
@@ -207,6 +211,16 @@
     overlay.addEventListener("click", () => {
         cartDrawer.classList.remove("active");
         overlay.classList.remove("active");
+    });
+
+    /* --- Réinitialiser les filtres --- */
+    document.getElementById("reset-filters").addEventListener("click", function () {
+        document.querySelectorAll(".filters input[type='number']").forEach(function (el) {
+            el.value = "";
+        });
+        document.querySelectorAll(".filters input[type='checkbox']").forEach(function (el) {
+            el.checked = false;
+        });
     });
 
 </script>

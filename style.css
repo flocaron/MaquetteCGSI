@@ -50,7 +50,7 @@ body{
 
 .search-container button{
     border:none;
-    background:#5D6EEB;
+    background:#3444B8;
     color:white;
     padding:0 18px;
     border-radius:0 30px 30px 0;
@@ -133,21 +133,21 @@ body{
 }
 
 .btn-primary{
-    background:#5D6EEB;
+    background:#3444B8;
     color:white;
 }
 
 .btn-primary:hover{
-    background:#4758D8;
+    background:#2A3699;
 }
 
 .btn-secondary{
-    background:#8693F2;
+    background:#4758D8;
     color:white;
 }
 
 .btn-secondary:hover{
-    background:#5D6EEB;
+    background:#3444B8;
 }
 
 .btn-outline{
@@ -339,7 +339,7 @@ body{
     border:none;
     border-radius:10px;
 
-    background:#5D6EEB;
+    background:#3444B8;
     color:white;
 
     font-size:1rem;
@@ -349,7 +349,7 @@ body{
 }
 
 .checkout-btn:hover{
-    background:#4758D8;
+    background:#2A3699;
 }
 
 /* ==========================
@@ -424,7 +424,7 @@ body{
 
     border-radius:10px;
 
-    background:#5D6EEB;
+    background:#3444B8;
     color:white;
 
     cursor:pointer;
@@ -433,7 +433,7 @@ body{
 }
 
 .publish-btn:hover{
-    background:#4758D8;
+    background:#2A3699;
 }
 
 /* ==========================
@@ -639,7 +639,7 @@ body{
 
     padding:16px;
 
-    background:#5D6EEB;
+    background:#3444B8;
 
     color:white;
 
@@ -655,7 +655,7 @@ body{
 
 .submit-btn:hover{
 
-    background:#4758D8;
+    background:#2A3699;
 }
 
 /* =====================
@@ -788,7 +788,7 @@ body{
 
     padding:16px;
 
-    background:#5D6EEB;
+    background:#3444B8;
 
     color:white;
 
@@ -804,7 +804,7 @@ body{
 
 .submit-btn:hover{
 
-    background:#4758D8;
+    background:#2A3699;
 }
 
 /* RESPONSIVE */
@@ -869,7 +869,7 @@ body{
     display:block;
     margin-bottom:8px;
     font-size:0.95rem;
-    color:#6B7A86;
+    color:#4A5568;
 }
 
 .filters input[type="number"]{
@@ -890,7 +890,7 @@ body{
     border:none;
     border-radius:10px;
 
-    background:#5D6EEB;
+    background:#3444B8;
     color:white;
 
     font-weight:bold;
@@ -898,7 +898,7 @@ body{
 }
 
 .apply-filters:hover{
-    background:#4758D8;
+    background:#2A3699;
 }
 
 /* =========================
@@ -930,14 +930,7 @@ body{
     }
 }
 
-.filters {
-    position: relative;
-    top: 0;
-    left: 0;
 
-
-    
-}
 
 
 /* =========================
@@ -1003,7 +996,7 @@ body{
 }
 
 #pomme .btn-primary{
-    background:#5D6EEB;
+    background:#3444B8;
     color:white;
     border:none;
     padding:12px 18px;
@@ -1013,7 +1006,7 @@ body{
 }
 
 #pomme .btn-primary:hover{
-    background:#4758D8;
+    background:#2A3699;
 }
 
 #pomme .btn-secondary{
@@ -1172,7 +1165,7 @@ body{
 
     border-radius:50%;
 
-    background:#5D6EEB;
+    background:#3444B8;
 
     color:white;
 
@@ -1195,9 +1188,9 @@ body{
 
 .review-date{
 
-    color:#6B7A86;
+    color:#4A5568;
 
-    font-size:0.85rem;
+    font-size:0.9rem;
 }
 
 /* NOTE */
@@ -1480,7 +1473,7 @@ body{
 
 .admin-btn{
     border:none;
-    background:#5D6EEB;
+    background:#3444B8;
     color:white;
     padding:12px 18px;
     border-radius:10px;
@@ -1489,7 +1482,7 @@ body{
 }
 
 .admin-btn:hover{
-    background:#4758D8;
+    background:#2A3699;
 }
 
 /* =========================
@@ -1689,3 +1682,205 @@ body{
     animation: spin 2s linear infinite;
 
 } */
+
+/* =========================
+   UTILITAIRES ERGONOMIQUES
+========================= */
+
+/* --- Toast de confirmation --- */
+.toast{
+    position:fixed;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#1B5E20;
+    color:white;
+    padding:14px 24px;
+    border-radius:10px;
+    font-size:1rem;
+    font-weight:500;
+    z-index:9999;
+    box-shadow:0 4px 16px rgba(0,0,0,.25);
+    animation:fadeInUp .3s ease;
+}
+
+@keyframes fadeInUp{
+    from{ opacity:0; transform:translateX(-50%) translateY(12px); }
+    to  { opacity:1; transform:translateX(-50%) translateY(0); }
+}
+
+/* --- Champs : aide et erreur --- */
+.field-hint{
+    display:block;
+    margin-top:5px;
+    font-size:0.85rem;
+    color:#4A5568;
+}
+
+.field-error{
+    display:block;
+    margin-top:5px;
+    font-size:0.85rem;
+    color:#B91C1C;
+    font-weight:500;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"]{
+    border-color:#B91C1C;
+    background:#FFF5F5;
+}
+
+/* --- Actions de formulaire (Valider + Annuler) --- */
+.form-actions{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.btn-cancel{
+    text-decoration:none;
+    color:#4A5568;
+    font-size:0.95rem;
+    padding:12px 20px;
+    border-radius:10px;
+    border:1px solid #DDE2FF;
+    background:white;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn-cancel:hover{
+    background:#F0F0F0;
+}
+
+/* --- Bouton Republier --- */
+.btn-repost{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#EEF1FF;
+    color:#3444B8;
+    border:none;
+    padding:10px 16px;
+    border-radius:10px;
+    font-size:0.9rem;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.btn-repost:hover{
+    background:#DDE2FF;
+}
+
+/* --- Options avancées (fournisseur) --- */
+.advanced-options{
+    margin-top:10px;
+    margin-bottom:20px;
+    border:1px solid #DDE2FF;
+    border-radius:10px;
+    padding:14px;
+}
+
+.advanced-options summary{
+    font-weight:600;
+    color:#3444B8;
+    cursor:pointer;
+    font-size:0.95rem;
+}
+
+/* --- Indicateurs stock/date fiche produit --- */
+.stock-indicator{
+    color:#1B5E20;
+    font-weight:600;
+}
+
+.stock-low{
+    color:#B45309;
+}
+
+.expiry-badge{
+    display:inline-block;
+    background:#FAEEDA;
+    color:#854F0B;
+    padding:4px 12px;
+    border-radius:6px;
+    font-size:0.9rem;
+    font-weight:500;
+}
+
+/* --- Statut groupe d'achat --- */
+.group-status{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid #EEF1FF;
+}
+
+.group-progress-bar{
+    margin-top:8px;
+}
+
+.group-progress-bar progress{
+    width:100%;
+    height:8px;
+    accent-color:#3444B8;
+    border-radius:4px;
+}
+
+.group-progress-bar span{
+    display:block;
+    margin-top:5px;
+    font-size:0.9rem;
+    color:#4A5568;
+}
+
+.group-input-container label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#1F2A44;
+}
+
+.group-input-container select{
+    width:100%;
+    padding:12px;
+    border:1px solid #DDE2FF;
+    border-radius:10px;
+    font-size:1rem;
+    background:white;
+    color:#1F2A44;
+}
+
+.link-create-group{
+    display:inline-block;
+    margin-top:10px;
+    font-size:0.9rem;
+    color:#3444B8;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.link-create-group:hover{
+    text-decoration:underline;
+}
+
+/* --- Bouton reset filtres --- */
+.reset-filters{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    border:1px solid #DDE2FF;
+    border-radius:10px;
+    background:white;
+    color:#4A5568;
+    font-size:0.9rem;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.reset-filters:hover{
+    background:#F0F0F0;
+}

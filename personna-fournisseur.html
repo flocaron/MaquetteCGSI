@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persona Fournisseur – Michel DUMONT</title>
+  <style>
+    /* ── Réglages globaux ── */
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f2ee;
+      margin: 0;
+      padding: 2rem;
+      color: #1a1a1a;
+    }
+
+    .persona-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ── Badge type d'utilisateur ── */
+    .user-type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF3E0;
+      color: #8D4E0A;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #F0A843;
+      margin-bottom: 1.2rem;
+    }
+
+    .user-type-badge svg {
+      width: 13px;
+      height: 13px;
+      stroke: #8D4E0A;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── En-tête (avatar + nom) ── */
+    .persona-header {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Avatar initiales — remplacez par <img> si vous avez une photo */
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 3px solid #D4832A;
+      background: #FDE8C8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #8D4E0A;
+      /* Si vous avez une photo, remplacez ce bloc par :
+         <img class="avatar" src="photo.jpg" alt="Photo de Michel Dumont" /> */
+    }
+
+    .persona-name {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0 0 6px;
+    }
+
+    .persona-baseline {
+      font-size: 14px;
+      color: #7A3B0A;
+      background: #FDE8C8;
+      border-radius: 20px;
+      padding: 4px 14px;
+      display: inline-block;
+      font-weight: 500;
+    }
+
+    .persona-subtitle {
+      font-size: 13px;
+      color: #777;
+      margin: 8px 0 0;
+    }
+
+    /* ── Tableau du persona ── */
+    .persona-card {
+      background: #ffffff;
+      border: 1px solid #e8e0d8;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .persona-row {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      border-bottom: 1px solid #ede8e0;
+    }
+
+    .persona-row:last-child {
+      border-bottom: none;
+    }
+
+    .row-label {
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      background: #faf7f3;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .row-label svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      stroke: #C47820;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .row-content {
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #2a2a2a;
+      line-height: 1.7;
+    }
+
+    /* ── Tags / badges ── */
+    .tags {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 11px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .tag-orange {
+      background: #FDE8C8;
+      color: #7A3B0A;
+    }
+
+    .tag-red {
+      background: #FDECEA;
+      color: #9B2A2A;
+    }
+
+    .tag-gray {
+      background: #F0EFEB;
+      color: #4A4A4A;
+    }
+
+    /* ── Alerte ── */
+    .note-warning {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #9B2A2A;
+      background: #FDECEA;
+      border-left: 3px solid #E05050;
+      border-radius: 4px;
+      padding: 8px 12px;
+    }
+
+    .note-info {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #7A3B0A;
+      background: #FFF3E0;
+      border-left: 3px solid #F0A843;
+      border-radius: 4px;
+      padding: 8px 12px;
+    }
+
+    /* ── Scénario d'usage ── */
+    .scenario-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .scenario-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .scenario-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-number {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #C47820;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-text {
+      font-size: 14px;
+      color: #2a2a2a;
+      line-height: 1.6;
+    }
+
+    .step-text strong {
+      font-weight: 600;
+    }
+
+    /* ── Bloc contraintes ergonomiques ── */
+    .ergo-section {
+      margin-top: 1.5rem;
+    }
+
+    .ergo-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .ergo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .ergo-card {
+      background: #ffffff;
+      border: 1px solid #e8e0d8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .ergo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #FDE8C8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ergo-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: #C47820;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ergo-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2a2a2a;
+      margin: 0 0 3px;
+    }
+
+    .ergo-card-desc {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* ── Responsive mobile ── */
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .persona-row { grid-template-columns: 1fr; }
+      .row-label { border-bottom: 1px solid #ede8e0; }
+      .ergo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="persona-wrap">
+
+  <!-- Badge type d'utilisateur -->
+  <div class="user-type-badge">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>
+    Fournisseur — profil secondaire
+  </div>
+
+  <!-- En-tête -->
+  <div class="persona-header">
+    <!--
+      Pour ajouter une vraie photo, remplacez la div.avatar par :
+      <img class="avatar" src="photo.jpg" alt="Photo de Michel Dumont" />
+      (ajoutez object-fit:cover dans le style si besoin)
+    -->
+    <img class="avatar" src="fournisseur.jpeg" alt="Photo de Michel Dumont" style="object-fit:cover;" />
+
+    <div>
+      <p class="persona-name">Michel DUMONT</p>
+      <span class="persona-baseline">Le producteur local, méfiant mais curieux</span>
+      <p class="persona-subtitle">Fournisseur — maraîcher indépendant, utilisateur occasionnel</p>
+    </div>
+  </div>
+
+  <!-- Tableau persona -->
+  <div class="persona-card">
+
+    <!-- Profil -->
+    <div class="persona-row">
+      <div class="row-label">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Profil
+      </div>
+      <div class="row-content">
+        52 ans, marié, 2 enfants adultes. Maraîcher indépendant depuis 25 ans, exploite 3 hectares en
+        périphérie du quartier. Produits : légumes de saison, herbes aromatiques, fruits rouges.
+        Vend principalement au marché du samedi et à quelques restaurants du centre-ville.
+      </div>
+    </div>
+
+    <!-- Motivations -->
+    <div class="persona-row">
+      <div class="row-label">
+        <svg viewBox="0 0 24 24"><path d="M12 21C12 21 4 13.5 4 8.5a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5-8 12.5-8 12.5z"/></svg>
+        Motivations et objectifs
+      </div>
+      <div class="row-content">
+        Écouler ses surplus en fin de semaine sans brader ses prix. Toucher des clients de proximité
+        sans passer par les plateformes nationales qui prennent une grosse commission. Fidéliser
+        une clientèle locale qui connaît son travail. Réduire le gaspillage alimentaire.
+        <div class="tags">
+          <span class="tag tag-orange">Vendre les surplus</span>
+          <span class="tag tag-orange">Clientèle locale</span>
+          <span class="tag tag-orange">Zéro gaspillage</span>
+          <span class="tag tag-gray">Visibilité quartier</span>
+          <span class="tag tag-gray">Autonomie</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Humeur -->
+    <div class="persona-row">
+      <div class="row-label">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 15s1-1 3-1 3 1 3 1"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/></svg>
+        Humeur, état d'esprit
+      </div>
+      <div class="row-content">
+        Pragmatique et peu enclin à changer ses habitudes. Il fait confiance aux relations humaines
+        et aux poignées de main, pas aux applications. Il a tenté Facebook une fois pour vendre ses
+        légumes : « trop compliqué, j'ai laissé tomber ». Il serait prêt à utiliser l'appli
+        <em>si et seulement si</em> c'est aussi simple qu'un SMS.
+        <div class="note-warning">
+          ⛔ Abandon immédiat si l'interface lui demande trop d'étapes ou de saisie.
+          Il ne relit jamais les tutoriels.
+        </div>
+        <div class="note-info">
+          💡 Il utilise souvent l'appli les mains sales ou en plein soleil, debout dans les champs.
+        </div>
+      </div>
+    </div>
+
+    <!-- Équipements -->
+    <div class="persona-row">
+      <div class="row-label">
+        <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+        Équipements &amp; usages numériques
+      </div>
+      <div class="row-content">
+        Smartphone Android d'entrée de gamme (offert par son fils il y a 2 ans). Utilise WhatsApp
+        pour la famille, les SMS et les appels. N'a jamais téléchargé d'application lui-même.
+        Connexion internet instable à la ferme (zone blanche partielle). Pas d'ordinateur.
+        <div class="tags">
+          <span class="tag tag-red">Niveau numérique faible</span>
+          <span class="tag tag-red">Connexion instable</span>
+          <span class="tag tag-gray">WhatsApp uniquement</span>
+          <span class="tag tag-gray">Petit écran</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scénario d'usage -->
+    <div class="persona-row">
+      <div class="row-label">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Scénario d'usage
+      </div>
+      <div class="row-content">
+        <ul class="scenario-list">
+          <li class="scenario-step">
+            <div class="step-number">1</div>
+            <div class="step-text">
+              <strong>Déclencheur :</strong> Jeudi soir, Michel a 40 kg de tomates en surplus qu'il
+              ne vendra pas au marché du lendemain. Sa fille lui rappelle qu'il peut les proposer
+              sur l'appli du quartier.
+            </div>
+          </li>
+          <li class="scenario-step">
+            <div class="step-number">2</div>
+            <div class="step-text">
+              <strong>Mise en ligne :</strong> Il ouvre l'appli depuis sa cuisine. Il doit pouvoir
+              créer une offre en 3 champs max : nom du produit, quantité disponible, date limite.
+              Tout champ supplémentaire = risque d'abandon.
+            </div>
+          </li>
+          <li class="scenario-step">
+            <div class="step-number">3</div>
+            <div class="step-text">
+              <strong>Suivi :</strong> Il reçoit une notification SMS ou WhatsApp quand des
+              acheteurs réservent. Il ne consulte pas l'appli spontanément — il faut aller le chercher.
+            </div>
+          </li>
+          <li class="scenario-step">
+            <div class="step-number">4</div>
+            <div class="step-text">
+              <strong>Distribution :</strong> Il dépose les commandes à un point de collecte du
+              quartier le samedi matin, en même temps qu'il va au marché. Pas de livraison à domicile.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- fin .persona-card -->
+
+  <!-- ── Contraintes ergonomiques spécifiques ── -->
+  <div class="ergo-section">
+    <p class="ergo-title">Contraintes ergonomiques à prioriser pour ce profil</p>
+    <div class="ergo-grid">
+
+      <div class="ergo-card">
+        <div class="ergo-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </div>
+        <div>
+          <p class="ergo-card-title">Saisie minimale</p>
+          <p class="ergo-card-desc">3 champs max pour publier une offre. Listes déroulantes plutôt que champs libres. Pré-remplissage intelligent.</p>
+        </div>
+      </div>
+
+      <div class="ergo-card">
+        <div class="ergo-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <p class="ergo-card-title">Actions rapides</p>
+          <p class="ergo-card-desc">Publication en moins de 60 secondes. Bouton "Republier la même offre" pour les produits récurrents.</p>
+        </div>
+      </div>
+
+      <div class="ergo-card">
+        <div class="ergo-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92V19a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 2 5.18 2 2 0 0 1 4 3h2.09a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10a16 16 0 0 0 6.09 6.09l.38-.38a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <p class="ergo-card-title">Notifications push / SMS</p>
+          <p class="ergo-card-desc">Alertes hors appli obligatoires. Michel ne revient pas consulter spontanément. Canal WhatsApp recommandé.</p>
+        </div>
+      </div>
+
+      <div class="ergo-card">
+        <div class="ergo-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        </div>
+        <div>
+          <p class="ergo-card-title">Grands éléments tactiles</p>
+          <p class="ergo-card-desc">Boutons ≥ 48px de hauteur. Texte ≥ 16px. Zones cliquables larges. Contraste élevé pour usage en plein soleil.</p>
+        </div>
+      </div>
+
+      <div class="ergo-card">
+        <div class="ergo-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>
+        </div>
+        <div>
+          <p class="ergo-card-title">Mode hors-ligne</p>
+          <p class="ergo-card-desc">Connexion instable à la ferme. La saisie doit fonctionner offline et se synchroniser quand le réseau revient.</p>
+        </div>
+      </div>
+
+      <div class="ergo-card">
+        <div class="ergo-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <p class="ergo-card-title">Gestion des erreurs bienveillante</p>
+          <p class="ergo-card-desc">Messages d'erreur en français simple, sans jargon. Toujours proposer une correction, jamais bloquer sans explication.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- fin .persona-wrap -->
+
+</body>
+</html>

@@ -19,27 +19,27 @@
             </div>
 
             <div class="search-container">
-                <input type="text" placeholder="Rechercher un produit...">
+                <input type="search" aria-label="Rechercher un produit" placeholder="Rechercher un produit...">
                 <button>
                     <i class="fas fa-search"></i>
                 </button>
             </div>
 
             <div class="nav-icons">
-                <a href="map.html" title="Carte">
-                    <i class="fas fa-map"></i>
+                <a href="map.html" aria-label="Voir la carte">
+                    <i class="fas fa-map" aria-hidden="true"></i>
                 </a>
 
-                <a href="#" id="cart-btn" title="Panier">
-                    <i class="fas fa-shopping-cart"></i>
+                <a href="#" id="cart-btn" aria-label="Ouvrir le panier">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                 </a>
 
-                <a href="profil.html" title="Profil">
-                    <i class="fas fa-user-circle"></i>
+                <a href="profil.html" aria-label="Mon profil">
+                    <i class="fas fa-user-circle" aria-hidden="true"></i>
                 </a>
 
-                <a href="admin.html" title="Administration">
-                    <i class="fas fa-user-shield"></i>
+                <a href="admin.html" aria-label="Administration">
+                    <i class="fas fa-user-shield" aria-hidden="true"></i>
                 </a>
             </div>
 
@@ -88,11 +88,25 @@
 
                     <div id="group-input-container" class="group-input-container">
 
-                        <label for="group-id">
-                            Identifiant du groupe
+                        <label for="group-select">
+                            Choisir un groupe pour ce produit
                         </label>
 
-                        <input type="text" id="group-id" placeholder="Ex : GROUPE-2458">
+                        <select id="group-select">
+                            <option value="">&mdash; Sélectionner un groupe &mdash;</option>
+                            <option value="g1">Groupe Rue Nationale &mdash; 4&nbsp;/&nbsp;6 participants</option>
+                            <option value="g2">Groupe École &mdash; 2&nbsp;/&nbsp;5 participants</option>
+                        </select>
+
+                        <div class="group-status" id="group-status" hidden>
+                            <div class="group-progress-bar" aria-label="Progression du groupe">
+                                <progress id="group-progress" value="4" max="6"></progress>
+                                <span id="group-progress-label">4 / 6 participants &mdash; <strong>2 places restantes</strong></span>
+                            </div>
+                            <a href="creer-groupe.html" class="link-create-group">
+                                + Créer un nouveau groupe
+                            </a>
+                        </div>
 
                     </div>
 
@@ -100,8 +114,8 @@
 
                 <div class="product-actions">
 
-                    <button class="btn-primary">
-                        <i class="fas fa-cart-plus"></i>
+                    <button class="btn-primary" aria-label="Ajouter les Pommes Bio au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i>
                         Ajouter au panier
                     </button>
 
@@ -113,17 +127,15 @@
 
                 <div class="product-meta">
 
-                    <div>
-                        📍 Retrait : Marché du quartier
-                    </div>
+                    <div>📍 Retrait : Marché du quartier &mdash; Sam. 7 juin, 9h&ndash;12h</div>
+
+                    <div class="stock-indicator stock-low">📦 Stock : <strong>8 kg restants sur 20</strong></div>
 
                     <div>
-                        📦 Stock : disponible
+                        <span class="expiry-badge">⏳ Offre valable jusqu'au <strong>8 juin 2026</strong></span>
                     </div>
 
-                    <div>
-                        🌿 Catégorie : Fruits & Légumes
-                    </div>
+                    <div>🌿 Catégorie : Fruits &amp; Légumes</div>
 
                 </div>
 
@@ -311,6 +323,29 @@
             groupToggle.checked
         );
 
+    });
+
+    /* --- Affichage de la jauge selon le groupe sélectionné --- */
+    const groupData = {
+        g1: { current: 4, max: 6, label: "4 / 6 participants — <strong>2 places restantes</strong>" },
+        g2: { current: 2, max: 5, label: "2 / 5 participants — <strong>3 places restantes</strong>" }
+    };
+
+    const groupSelect   = document.getElementById("group-select");
+    const groupStatus   = document.getElementById("group-status");
+    const groupProgress = document.getElementById("group-progress");
+    const groupLabel    = document.getElementById("group-progress-label");
+
+    groupSelect.addEventListener("change", () => {
+        const data = groupData[groupSelect.value];
+        if (data) {
+            groupProgress.value = data.current;
+            groupProgress.max   = data.max;
+            groupLabel.innerHTML = data.label;
+            groupStatus.hidden  = false;
+        } else {
+            groupStatus.hidden = true;
+        }
     });
 
 </script>

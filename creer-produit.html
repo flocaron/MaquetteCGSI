@@ -19,27 +19,27 @@
             </div>
 
             <div class="search-container">
-                <input type="text" placeholder="Rechercher un produit...">
+                <input type="search" aria-label="Rechercher un produit" placeholder="Rechercher un produit...">
                 <button>
                     <i class="fas fa-search"></i>
                 </button>
             </div>
 
             <div class="nav-icons">
-                <a href="map.html" title="Carte">
-                    <i class="fas fa-map"></i>
+                <a href="map.html" aria-label="Voir la carte">
+                    <i class="fas fa-map" aria-hidden="true"></i>
                 </a>
 
-                <a href="#" id="cart-btn" title="Panier">
-                    <i class="fas fa-shopping-cart"></i>
+                <a href="#" id="cart-btn" aria-label="Ouvrir le panier">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                 </a>
 
-                <a href="profil.html" title="Profil">
-                    <i class="fas fa-user-circle"></i>
+                <a href="profil.html" aria-label="Mon profil">
+                    <i class="fas fa-user-circle" aria-hidden="true"></i>
                 </a>
 
-                <a href="admin.html" title="Administration">
-                    <i class="fas fa-user-shield"></i>
+                <a href="admin.html" aria-label="Administration">
+                    <i class="fas fa-user-shield" aria-hidden="true"></i>
                 </a>
             </div>
 
@@ -52,7 +52,7 @@
 
             <h1>Publier un produit</h1>
 
-            <form>
+            <form id="form-produit" novalidate>
 
                 <div class="product-layout">
 
@@ -72,66 +72,67 @@
 
                         </label>
 
-                        <input type="file" id="imageInput" accept="image/*">
+                        <input type="file" id="imageInput" accept="image/*" aria-label="Ajouter une photo du produit">
 
                     </div>
 
-                    <!-- CHAMPS -->
+                    <!-- CHAMPS ESSENTIELS -->
 
                     <div class="product-fields">
 
                         <div class="form-group">
-
-                            <label>Nom du produit</label>
-
-                            <input type="text" placeholder="Ex : Tomates Bio">
-
+                            <label for="nom-produit">Nom du produit *</label>
+                            <input type="text" id="nom-produit" name="nom" required aria-required="true"
+                                   placeholder="Ex : Tomates Bio">
+                            <span class="field-error" id="err-nom" role="alert" hidden>Merci de saisir un nom de produit.</span>
                         </div>
 
                         <div class="form-group">
-
-                            <label>Catégorie</label>
-
-                            <select>
-
-                                <option>Fruits & Légumes</option>
-                                <option>Boulangerie</option>
-                                <option>Produits laitiers</option>
-                                <option>Boissons</option>
-                                <option>Viandes</option>
-                                <option>Épicerie</option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="two-columns">
-
-                            <div class="form-group">
-
-                                <label>Prix (€)</label>
-
-                                <input type="number" step="0.01" placeholder="0.00">
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label>Stock disponible</label>
-
-                                <input type="number" placeholder="10">
-
-                            </div>
-
+                            <label for="quantite">Quantité disponible *</label>
+                            <input type="number" id="quantite" name="quantite" required aria-required="true"
+                                   placeholder="Ex : 20" min="1">
+                            <small class="field-hint">En kg, litres ou nombre de pièces.</small>
+                            <span class="field-error" id="err-quantite" role="alert" hidden>Merci d'indiquer une quantité (minimum 1).</span>
                         </div>
 
                         <div class="form-group">
-
-                            <label>Lieu de retrait</label>
-
-                            <input type="text" placeholder="Ex : Marché du quartier">
-
+                            <label for="date-limite">Disponible jusqu'au *</label>
+                            <input type="date" id="date-limite" name="date-limite" required aria-required="true">
+                            <small class="field-hint">Date après laquelle votre offre expire automatiquement.</small>
+                            <span class="field-error" id="err-date" role="alert" hidden>Merci de choisir une date limite.</span>
                         </div>
+
+                        <details class="advanced-options">
+                            <summary>Options supplémentaires (facultatif)</summary>
+
+                            <div class="form-group" style="margin-top:14px">
+                                <label for="categorie">Catégorie</label>
+                                <select id="categorie" name="categorie">
+                                    <option value="">— Choisir —</option>
+                                    <option>Fruits &amp; Légumes</option>
+                                    <option>Boulangerie</option>
+                                    <option>Produits laitiers</option>
+                                    <option>Boissons</option>
+                                    <option>Viandes</option>
+                                    <option>Épicerie</option>
+                                </select>
+                            </div>
+
+                            <div class="two-columns">
+                                <div class="form-group">
+                                    <label for="prix">Prix (€)</label>
+                                    <input type="number" id="prix" name="prix" step="0.01" placeholder="0.00" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="lieu-retrait">Lieu de retrait</label>
+                                    <input type="text" id="lieu-retrait" name="lieu" placeholder="Ex : Marché du quartier">
+                                </div>
+                            </div>
+                        </details>
+
+                        <button type="button" class="btn-repost" id="btn-repost">
+                            <i class="fas fa-redo" aria-hidden="true"></i> Republier ma dernière offre
+                        </button>
 
                     </div>
 
@@ -141,20 +142,24 @@
 
                 <div class="form-group description-group">
 
-                    <label>Description</label>
+                    <label for="description">Description</label>
 
-                    <textarea rows="8" placeholder="Décrivez votre produit..."></textarea>
+                    <textarea id="description" name="description" rows="5" placeholder="Décrivez votre produit (optionnel)..."></textarea>
 
                 </div>
 
-                <!-- BOUTON -->
+                <!-- BOUTONS -->
 
-                <button type="submit" class="submit-btn">
+                <div class="form-actions">
 
-                    <i class="fas fa-plus-circle"></i>
-                    Publier le produit
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-plus-circle" aria-hidden="true"></i>
+                        Publier le produit
+                    </button>
 
-                </button>
+                    <a href="profil.html" class="btn-cancel">Annuler</a>
+
+                </div>
 
             </form>
 
@@ -235,6 +240,61 @@
         cartDrawer.classList.remove("active");
         overlay.classList.remove("active");
     });
+
+    /* --- Validation formulaire produit --- */
+    const formProduit = document.getElementById("form-produit");
+
+    formProduit.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const champs = [
+            { id: "nom-produit",  errId: "err-nom",      msg: "Merci de saisir un nom de produit." },
+            { id: "quantite",     errId: "err-quantite",  msg: "Merci d'indiquer une quantité (minimum 1)." },
+            { id: "date-limite",  errId: "err-date",      msg: "Merci de choisir une date limite." }
+        ];
+        let valid = true;
+        champs.forEach(function (c) {
+            const el  = document.getElementById(c.id);
+            const err = document.getElementById(c.errId);
+            if (!el.value.trim() || (el.type === "number" && Number(el.value) < 1)) {
+                valid = false;
+                err.hidden = false;
+                el.setAttribute("aria-invalid", "true");
+                el.focus();
+            } else {
+                err.hidden = true;
+                el.removeAttribute("aria-invalid");
+            }
+        });
+        if (valid) {
+            showToast("✅ Votre produit a bien été publié !");
+            formProduit.reset();
+        }
+    });
+
+    /* --- Republier la dernière offre --- */
+    document.getElementById("btn-repost").addEventListener("click", function () {
+        const last = JSON.parse(localStorage.getItem("dernierProduit") || "null");
+        if (last) {
+            document.getElementById("nom-produit").value  = last.nom  || "";
+            document.getElementById("quantite").value     = last.qty  || "";
+            document.getElementById("date-limite").value  = last.date || "";
+            showToast("📋 Dernière offre rechargée — vérifiez et publiez.");
+        } else {
+            showToast("ℹ️ Aucune offre précédente trouvée.");
+        }
+    });
+
+    function showToast(msg) {
+        const existing = document.querySelector(".toast");
+        if (existing) existing.remove();
+        const t = document.createElement("div");
+        t.className = "toast";
+        t.setAttribute("role", "status");
+        t.setAttribute("aria-live", "polite");
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function () { t.remove(); }, 4000);
+    }
 
 </script>
 
