@@ -92,10 +92,37 @@ header {
 .nav-icons a{
     color:#1F2A44;
     font-size:1.4rem;
+    position: relative;
 }
 
 .nav-icons a:hover{
     color:#4758D8;
+}
+
+/* Badge compteur panier */
+.cart-badge {
+    position: absolute;
+    top: -7px;
+    right: -9px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    background: #E53E3E;
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 800;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    pointer-events: none;
+    animation: badgePop 0.25s cubic-bezier(.36,1.56,.64,1) forwards;
+}
+
+@keyframes badgePop {
+    from { transform: scale(0.4); }
+    to   { transform: scale(1); }
 }
 
 /* RESPONSIVE NAVBAR */
