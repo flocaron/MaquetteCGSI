@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>QuartierCourt &mdash; Tomme de Brebis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">&#127807; QuartierCourt</a>
+            </div>
+            <div class="search-container">
+                <input type="search" aria-label="Rechercher un produit" placeholder="Rechercher un produit...">
+                <button aria-label="Lancer la recherche"><i class="fas fa-search" aria-hidden="true"></i></button>
+            </div>
+            <div class="nav-icons">
+                <a href="map.html" aria-label="Voir la carte"><i class="fas fa-map" aria-hidden="true"></i></a>
+                <a href="#" id="cart-btn" aria-label="Ouvrir le panier"><i class="fas fa-shopping-cart" aria-hidden="true"></i></a>
+                <a href="profil.html" aria-label="Mon profil"><i class="fas fa-user-circle" aria-hidden="true"></i></a>
+                <a href="admin.html" aria-label="Administration"><i class="fas fa-user-shield" aria-hidden="true"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="product-page">
+        <div class="main-bloc">
+            <div class="product-gallery">
+                <img src="images/cheese-1018098_1280.jpg" alt="Tomme de brebis">
+            </div>
+            <div class="product-info">
+                <h1>Tomme de Brebis</h1>
+                <p class="price">6,50 € / pièce</p>
+                <p class="seller">&#128234; Vendu par <strong>Fromagerie du Quartier</strong></p>
+                <p class="description">Tomme au lait de brebis affinée 3 semaines. Pâte souple, saveur légèrement herbacée. Idéale en plateau de fromages.</p>
+
+                <div class="group-order-box">
+                    <label class="group-toggle">
+                        <input type="checkbox" id="group-toggle">
+                        <span>Acheter dans le cadre d&apos;un groupe d&apos;achat</span>
+                    </label>
+                    <div id="group-input-container" class="group-input-container" hidden>
+                        <label for="group-select">Choisir un groupe pour ce produit</label>
+                        <select id="group-select">
+                            <option value="">&mdash; S&eacute;lectionner un groupe &mdash;</option>
+                            <option value="g1">Groupe Rue Nationale &mdash; 4&nbsp;/&nbsp;6 participants</option>
+                            <option value="g2">Groupe &Eacute;cole &mdash; 2&nbsp;/&nbsp;5 participants</option>
+                        </select>
+                        <a href="creer-groupe.html" class="link-create-group">+ Cr&eacute;er un nouveau groupe</a>
+                    </div>
+                </div>
+
+                <div class="product-actions">
+                    <button class="btn-primary" aria-label="Ajouter Tomme de Brebis au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                    </button>
+                    <button class="btn-secondary">Contacter le vendeur</button>
+                </div>
+
+                <div class="product-meta">
+                    <div>&#128205; Retrait : Marché du quartier — Sam. 7 juin, 9h–12h</div>
+                    <div class="stock-indicator stock-low">&#128230; Stock : <strong>12 pièces restantes</strong></div>
+                    <div><span class="expiry-badge">&#8987; Offre valable jusqu&apos;au <strong>18 juin 2026</strong></span></div>
+                    <div>&#127807; Cat&eacute;gorie : <a href="categorie-produits-laitiers.html">Produits Laitiers</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-section">
+            <h2>Avis clients</h2>
+            <div class="rating-summary">
+                <div class="rating-score">4.7</div>
+                <div class="rating-details">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                    <span>2 avis</span>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-user">
+                        <div class="avatar">O</div>
+                        <div><strong>Odile V.</strong><div class="review-date">4 juin 2026</div></div>
+                    </div>
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                </div>
+                <p>Une tomme délicate et savoureuse, parfaite avec une bonne baguette.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-user">
+                        <div class="avatar">L</div>
+                        <div><strong>Louis P.</strong><div class="review-date">30 mai 2026</div></div>
+                    </div>
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                </div>
+                <p>Très bon fromage de brebis. Je le commande régulièrement.</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="cart-overlay"></div>
+    <aside id="cart-drawer">
+        <div class="cart-header">
+            <h2>Mon panier</h2>
+            <button id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <div class="cart-item">
+                <img src="images/apple-6757468_1280.jpg" alt="Pommes Bio">
+                <div><h4>Pommes Bio</h4><p>3,50 €</p></div>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="total"><span>Total :</span><strong>3,50 €</strong></div>
+            <button class="checkout-btn">Valider la commande</button>
+        </div>
+    </aside>
+</body>
+<script>
+    const cartBtn = document.getElementById("cart-btn");
+    const closeBtn = document.getElementById("close-cart");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const overlay = document.getElementById("cart-overlay");
+    cartBtn.addEventListener("click", e => { e.preventDefault(); cartDrawer.classList.add("active"); overlay.classList.add("active"); });
+    closeBtn.addEventListener("click", () => { cartDrawer.classList.remove("active"); overlay.classList.remove("active"); });
+    overlay.addEventListener("click", () => { cartDrawer.classList.remove("active"); overlay.classList.remove("active"); });
+    const groupToggle = document.getElementById("group-toggle");
+    const groupBox = document.getElementById("group-input-container");
+    groupToggle.addEventListener("change", function() { groupBox.hidden = !this.checked; });
+</script>
+</html>
