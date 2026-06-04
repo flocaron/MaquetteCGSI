@@ -15,23 +15,24 @@
         <nav class="navbar">
 
             <div class="logo">
-                <a href="index.html" title="Accueil">🌱 QuartierCourt</a>
+                <a href="index.html" title="Accueil"><span aria-hidden="true">🌱</span> QuartierCourt</a>
             </div>
 
-            <div class="search-container">
-                <input type="search" aria-label="Rechercher un produit" placeholder="Rechercher un produit...">
-                <button>
-                    <i class="fas fa-search"></i>
+            <form class="search-container" role="search" action="catalogue.html" method="get">
+                <input type="search" name="q" aria-label="Rechercher un produit" placeholder="Rechercher un produit..." minlength="2">
+                <button type="submit" aria-label="Lancer la recherche">
+                    <i class="fas fa-search" aria-hidden="true"></i>
                 </button>
-            </div>
+            </form>
 
             <div class="nav-icons">
                 <a href="map.html" aria-label="Voir la carte">
                     <i class="fas fa-map" aria-hidden="true"></i>
                 </a>
 
-                <a href="#" id="cart-btn" aria-label="Ouvrir le panier">
+                <a href="#" id="cart-btn" aria-label="Ouvrir le panier" style="position:relative">
                     <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span id="cart-count" class="cart-badge" aria-label="0 article dans le panier" style="display:none">0</span>
                 </a>
 
                 <a href="profil.html" aria-label="Mon profil">
@@ -48,25 +49,200 @@
 
     <main>
 
-        <section class="hero">
-            <h1>Les circuits courts de votre quartier</h1>
-            <p>
-                Achetez local, vendez vos produits et créez des groupes d'achat.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="catalogue.html" class="btn btn-primary">
-                    Acheter
-                </a>
-
-                <a href="creer-produit.html" class="btn btn-secondary">
-                    Vendre
-                </a>
-
-                <a href="creer-groupe.html" class="btn btn-outline">
-                    Créer un groupe
-                </a>
+        <!-- BANNIÈRE HERO -->
+        <section class="hero-banner">
+            <div class="hero-banner-content">
+                <h1>Les circuits courts<br>de votre quartier</h1>
+                <p>Découvrez, achetez et vendez des produits locaux près de chez vous.</p>
             </div>
+        </section>
+
+        <!-- BANDE D'ACTIONS -->
+        <section class="action-strip">
+            <a href="catalogue.html" class="action-card action-buy">
+                <div class="action-icon"><i class="fas fa-shopping-basket" aria-hidden="true"></i></div>
+                <div class="action-text">
+                    <span>Acheter</span>
+                    <small>Explorer le catalogue local</small>
+                </div>
+            </a>
+            <a href="creer-produit.html" class="action-card action-sell">
+                <div class="action-icon"><i class="fas fa-store" aria-hidden="true"></i></div>
+                <div class="action-text">
+                    <span>Vendre</span>
+                    <small>Mettre un produit en vente</small>
+                </div>
+            </a>
+            <a href="creer-groupe.html" class="action-card action-group">
+                <div class="action-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+                <div class="action-text">
+                    <span>Créer un groupe</span>
+                    <small>Organiser un achat groupé</small>
+                </div>
+            </a>
+        </section>
+
+        <!-- PRODUITS DU MOMENT -->
+        <section class="home-products">
+            <div class="home-products-header">
+                <h2>Produits du moment</h2>
+                <a href="catalogue.html" class="voir-tout">Voir tout <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <div class="home-products-layout">
+
+                <!-- FILTRES GAUCHE -->
+                <aside class="filters">
+                    <h2>Filtres</h2>
+
+                    <!-- CATÉGORIE -->
+                    <div class="filter-block">
+                        <h3>Catégorie</h3>
+                        <label><input type="checkbox" id="cat-fruits"> Fruits & Légumes</label>
+                        <label><input type="checkbox" id="cat-laitiers"> Produits Laitiers</label>
+                        <label><input type="checkbox" id="cat-boulangerie"> Boulangerie</label>
+                        <label><input type="checkbox" id="cat-boissons"> Boissons</label>
+                        <label><input type="checkbox" id="cat-viandes"> Viandes</label>
+                        <label><input type="checkbox" id="cat-epicerie"> Épicerie</label>
+                    </div>
+
+                    <!-- PRIX -->
+                    <div class="filter-block">
+                        <h3>Prix</h3>
+                        <label for="prix-min">Min (€)</label>
+                        <input type="number" id="prix-min" placeholder="0" min="0">
+                        <label for="prix-max">Max (€)</label>
+                        <input type="number" id="prix-max" placeholder="20" min="0">
+                    </div>
+
+                    <!-- TYPE -->
+                    <div class="filter-block">
+                        <h3>Type</h3>
+                        <label><input type="checkbox" id="type-bio"> Bio</label>
+                        <label><input type="checkbox" id="type-local"> Local</label>
+                        <label><input type="checkbox" id="type-saison"> De saison</label>
+                    </div>
+
+                    <button class="apply-filters" id="apply-filters-home">Appliquer</button>
+                    <button type="button" class="reset-filters" id="reset-filters-home">Réinitialiser</button>
+                </aside>
+
+            <div class="home-products-grid" id="home-products-grid">
+
+                <div class="home-product-card" data-tags="fruits bio local saison" data-price="3.50">
+                    <a href="produit-pommes-bio.html" class="home-product-link">
+                        <img src="images/apple-6757468_1280.jpg" alt="Pommes Bio">
+                        <div class="home-product-info">
+                            <h3>Pommes Bio</h3>
+                            <p class="home-product-seller">🌿 Ferme du Quartier</p>
+                            <p class="home-product-price">3,50 € / kg</p>
+                        </div>
+                    </a>
+                    <button class="home-add-cart" data-name="Pommes Bio" data-price-display="3,50 €" aria-label="Ajouter Pommes Bio au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="home-product-card" data-tags="boulangerie local" data-price="2.80">
+                    <a href="produit-pain-campagne.html" class="home-product-link">
+                        <img src="images/bread-2702292_1280.jpg" alt="Pain de campagne">
+                        <div class="home-product-info">
+                            <h3>Pain de campagne</h3>
+                            <p class="home-product-seller">🌿 Boulangerie Locale</p>
+                            <p class="home-product-price">2,80 €</p>
+                        </div>
+                    </a>
+                    <button class="home-add-cart" data-name="Pain de campagne" data-price-display="2,80 €" aria-label="Ajouter Pain de campagne au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="home-product-card" data-tags="laitiers local" data-price="5.90">
+                    <a href="produit-fromage-fermier.html" class="home-product-link">
+                        <img src="images/food-5517314_1280.jpg" alt="Fromage fermier">
+                        <div class="home-product-info">
+                            <h3>Fromage Fermier</h3>
+                            <p class="home-product-seller">🌿 Ferme Dupont</p>
+                            <p class="home-product-price">5,90 € / pièce</p>
+                        </div>
+                    </a>
+                    <button class="home-add-cart" data-name="Fromage Fermier" data-price-display="5,90 €" aria-label="Ajouter Fromage Fermier au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="home-product-card" data-tags="epicerie local bio" data-price="8.50">
+                    <a href="produit-miel-artisanal.html" class="home-product-link">
+                        <img src="images/honey-793061_1280.jpg" alt="Miel artisanal">
+                        <div class="home-product-info">
+                            <h3>Miel Artisanal</h3>
+                            <p class="home-product-seller">🌿 Rucher des Collines</p>
+                            <p class="home-product-price">8,50 € / 500g</p>
+                        </div>
+                    </a>
+                    <button class="home-add-cart" data-name="Miel Artisanal" data-price-display="8,50 €" aria-label="Ajouter Miel Artisanal au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="home-product-card" data-tags="fruits local saison bio" data-price="4.20">
+                    <a href="produit-fraises-saison.html" class="home-product-link">
+                        <img src="images/strawberry-3359755_1280.jpg" alt="Fraises de saison">
+                        <div class="home-product-info">
+                            <h3>Fraises de Saison</h3>
+                            <p class="home-product-seller">🌿 Les Jardins Verts</p>
+                            <p class="home-product-price">4,20 € / barquette</p>
+                        </div>
+                    </a>
+                    <button class="home-add-cart" data-name="Fraises de Saison" data-price-display="4,20 €" aria-label="Ajouter Fraises de Saison au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="home-product-card" data-tags="laitiers local" data-price="1.20">
+                    <a href="produit-lait-frais-entier.html" class="home-product-link">
+                        <img src="images/milk-2474993_1280.jpg" alt="Lait frais entier">
+                        <div class="home-product-info">
+                            <h3>Lait Frais Entier</h3>
+                            <p class="home-product-seller">🌿 Ferme du Quartier</p>
+                            <p class="home-product-price">1,20 € / L</p>
+                        </div>
+                    </a>
+                    <button class="home-add-cart" data-name="Lait Frais Entier" data-price-display="1,20 €" aria-label="Ajouter Lait Frais Entier au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="home-product-card" data-tags="laitiers local" data-price="3.80">
+                    <a href="produit-yaourts-nature.html" class="home-product-link">
+                        <img src="images/yogurt-3327588_1280.jpg" alt="Yaourts nature">
+                        <div class="home-product-info">
+                            <h3>Yaourts Nature</h3>
+                            <p class="home-product-seller">🌿 Ferme Dupont</p>
+                            <p class="home-product-price">3,80 € / lot de 4</p>
+                        </div>
+                    </a>
+                    <button class="home-add-cart" data-name="Yaourts Nature" data-price-display="3,80 €" aria-label="Ajouter Yaourts Nature au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="home-product-card" data-tags="fruits local saison bio" data-price="4.50">
+                    <a href="produit-tomates-anciennes.html" class="home-product-link">
+                        <img src="images/tomato-2483952_1280.jpg" alt="Tomates anciennes">
+                        <div class="home-product-info">
+                            <h3>Tomates Anciennes</h3>
+                            <p class="home-product-seller">🌿 Maraîcher Bio</p>
+                            <p class="home-product-price">4,50 € / kg</p>
+                        </div>
+                    </a>
+                    <button class="home-add-cart" data-name="Tomates Anciennes" data-price-display="4,50 €" aria-label="Ajouter Tomates Anciennes au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                    </button>
+                </div>
+
+            </div><!-- /.home-products-grid -->
+            </div><!-- /.home-products-layout -->
         </section>
 
     </main>
@@ -80,27 +256,37 @@
         <div class="cart-header">
             <h2>Mon panier</h2>
 
-            <button id="close-cart">
-                <i class="fas fa-times"></i>
+            <button id="close-cart" aria-label="Fermer le panier">
+                <i class="fas fa-times" aria-hidden="true"></i>
             </button>
         </div>
 
         <div class="cart-items">
 
+            <p id="cart-empty" style="display:none;text-align:center;color:#6B7A86;padding:40px 0;">
+                Votre panier est vide.
+            </p>
+
             <div class="cart-item">
-                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b" alt="">
+                <img src="images/apple-6757468_1280.jpg" alt="Pommes Bio">
                 <div>
                     <h4>Pommes Bio</h4>
                     <p>3,50 €</p>
                 </div>
+                <button class="remove-item" aria-label="Retirer Pommes Bio du panier">
+                    <i class="fas fa-trash" aria-hidden="true"></i>
+                </button>
             </div>
 
             <div class="cart-item">
-                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fassets.afcdn.com%2Frecipe%2F20200406%2F109475_w1024h768c1cx2318cy3375.jpg&f=1&nofb=1&ipt=89723cd0008f33269ab7931d2d1215860d19259ddec2cd8dc3d9763f12075812" alt="">
+                <img src="images/bread-2702292_1280.jpg" alt="Pain de campagne">
                 <div>
                     <h4>Pain de campagne</h4>
                     <p>2,80 €</p>
                 </div>
+                <button class="remove-item" aria-label="Retirer Pain de campagne du panier">
+                    <i class="fas fa-trash" aria-hidden="true"></i>
+                </button>
             </div>
 
         </div>
@@ -120,32 +306,187 @@
 
     </aside>
 
-</body>
-
 <script>
 
-    const cartBtn = document.getElementById("cart-btn");
-    const closeBtn = document.getElementById("close-cart");
-    const cartDrawer = document.getElementById("cart-drawer");
-    const overlay = document.getElementById("cart-overlay");
+    /* ── Toast ── */
+    function showToast(msg, type) {
+        const existing = document.querySelector('.toast');
+        if (existing) existing.remove();
+        const t = document.createElement('div');
+        t.className = 'toast' + (type === 'cart' ? ' toast-cart' : '');
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        t.innerHTML = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3200);
+    }
 
-    cartBtn.addEventListener("click", (e) => {
+    /* ── Panier ── */
+    function updateCartEmpty() {
+        const items = document.querySelectorAll('#cart-drawer .cart-item');
+        const emptyMsg = document.getElementById('cart-empty');
+        const footer = document.querySelector('.cart-footer');
+        emptyMsg.style.display = items.length === 0 ? 'block' : 'none';
+        footer.style.display   = items.length === 0 ? 'none'  : 'block';
+        updateCartBadge(items.length);
+    }
+
+    function updateCartBadge(count) {
+        const badge = document.getElementById('cart-count');
+        if (!badge) return;
+        badge.textContent = count;
+        badge.setAttribute('aria-label', count + ' article(s) dans le panier');
+        if (count > 0) {
+            badge.style.display = 'flex';
+            /* relancer l'animation à chaque changement */
+            badge.style.animation = 'none';
+            badge.offsetWidth; /* reflow */
+            badge.style.animation = '';
+        } else {
+            badge.style.display = 'none';
+        }
+    }
+
+    const cartBtn    = document.getElementById('cart-btn');
+    const closeBtn   = document.getElementById('close-cart');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const overlay    = document.getElementById('cart-overlay');
+
+    cartBtn.addEventListener('click', (e) => {
         e.preventDefault();
-
-        cartDrawer.classList.add("active");
-        overlay.classList.add("active");
+        cartDrawer.classList.add('active');
+        overlay.classList.add('active');
+    });
+    closeBtn.addEventListener('click', () => {
+        cartDrawer.classList.remove('active');
+        overlay.classList.remove('active');
+    });
+    overlay.addEventListener('click', () => {
+        cartDrawer.classList.remove('active');
+        overlay.classList.remove('active');
     });
 
-    closeBtn.addEventListener("click", () => {
-        cartDrawer.classList.remove("active");
-        overlay.classList.remove("active");
+    /* initialiser le badge au chargement de la page */
+    updateCartBadge(document.querySelectorAll('#cart-drawer .cart-item').length);
+
+    document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const itemName = btn.closest('.cart-item').querySelector('h4').textContent;
+            btn.closest('.cart-item').remove();
+            updateCartEmpty();
+            showToast('<i class="fas fa-trash"></i> ' + itemName + ' retiré du panier');
+        });
     });
 
-    overlay.addEventListener("click", () => {
-        cartDrawer.classList.remove("active");
-        overlay.classList.remove("active");
+    document.querySelector('.checkout-btn').addEventListener('click', () => {
+        showToast('Commande en cours de traitement…');
+    });
+
+    /* ── Ajouter au panier depuis la grille ── */
+    function addRemoveListener(btn) {
+        btn.addEventListener('click', () => {
+            const itemName = btn.closest('.cart-item').querySelector('h4').textContent;
+            btn.closest('.cart-item').remove();
+            updateCartEmpty();
+            showToast('<i class="fas fa-trash"></i> ' + itemName + ' retiré du panier');
+        });
+    }
+
+    document.querySelectorAll('.home-add-cart').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const name  = btn.dataset.name;
+            const price = btn.dataset.priceDisplay;
+            const imgSrc = btn.closest('.home-product-card').querySelector('img').src;
+
+            /* vérifier doublon */
+            const already = [...document.querySelectorAll('#cart-drawer .cart-item h4')]
+                              .find(h => h.textContent === name);
+            if (already) {
+                showToast('<i class="fas fa-info-circle"></i> ' + name + ' est déjà dans le panier', 'cart');
+                return;
+            }
+
+            /* créer l'item */
+            const item = document.createElement('div');
+            item.className = 'cart-item';
+            item.innerHTML = `
+                <img src="${imgSrc}" alt="${name}">
+                <div><h4>${name}</h4><p>${price}</p></div>
+                <button class="remove-item" aria-label="Retirer ${name} du panier">
+                    <i class="fas fa-trash" aria-hidden="true"></i>
+                </button>`;
+            addRemoveListener(item.querySelector('.remove-item'));
+            document.querySelector('.cart-items').appendChild(item);
+            updateCartEmpty();
+
+            /* animation bouton */
+            btn.classList.add('added');
+            setTimeout(() => btn.classList.remove('added'), 1500);
+
+            showToast('<i class="fas fa-check-circle"></i> <strong>' + name + '</strong> ajouté au panier', 'cart');
+        });
+    });
+
+    /* ── Filtres ── */
+    function applyFilters() {
+        const rawMin = document.getElementById('prix-min').value.trim();
+        const rawMax = document.getElementById('prix-max').value.trim();
+        const minVal = rawMin !== '' ? parseFloat(rawMin) : 0;
+        const maxVal = rawMax !== '' ? parseFloat(rawMax) : Infinity;
+
+        const bio    = document.getElementById('type-bio').checked;
+        const local  = document.getElementById('type-local').checked;
+        const saison = document.getElementById('type-saison').checked;
+
+        const activeCats = ['fruits','laitiers','boulangerie','boissons','viandes','epicerie']
+            .filter(c => document.getElementById('cat-' + c).checked);
+
+        let visible = 0;
+        document.querySelectorAll('#home-products-grid .home-product-card').forEach(card => {
+            const price = parseFloat(card.dataset.price) || 0;
+            const tags  = (card.dataset.tags || '').split(' ');
+
+            const catMatch   = activeCats.length === 0 || activeCats.some(c => tags.includes(c));
+            const priceMatch = price >= minVal && price <= maxVal;
+            const typeMatch  = (!bio && !local && !saison) ||
+                               (bio    && tags.includes('bio'))    ||
+                               (local  && tags.includes('local'))  ||
+                               (saison && tags.includes('saison'));
+
+            const show = catMatch && priceMatch && typeMatch;
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visible++;
+        });
+        return visible;
+    }
+
+    document.getElementById('apply-filters-home').addEventListener('click', () => {
+        const visible = applyFilters();
+        showToast('<i class="fas fa-filter"></i> ' + visible + ' produit(s) affiché(s)');
+    });
+
+    document.getElementById('reset-filters-home').addEventListener('click', () => {
+        document.getElementById('prix-min').value = '';
+        document.getElementById('prix-max').value = '';
+        ['type-bio','type-local','type-saison',
+         'cat-fruits','cat-laitiers','cat-boulangerie',
+         'cat-boissons','cat-viandes','cat-epicerie']
+            .forEach(id => { document.getElementById(id).checked = false; });
+        document.querySelectorAll('#home-products-grid .home-product-card')
+            .forEach(c => { c.style.display = 'flex'; });
+        showToast('<i class="fas fa-undo"></i> Filtres réinitialisés');
+    });
+
+    /* filtrage en direct sur les checkboxes */
+    document.querySelectorAll('.filters input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => applyFilters());
+    });
+    document.querySelectorAll('.filters input[type="number"]').forEach(inp => {
+        inp.addEventListener('input', () => applyFilters());
     });
 
 </script>
+
+</body>
 
 </html>

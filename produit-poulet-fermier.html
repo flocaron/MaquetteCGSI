@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>QuartierCourt &mdash; Poulet Fermier Entier</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">&#127807; QuartierCourt</a>
+            </div>
+            <div class="search-container">
+                <input type="search" aria-label="Rechercher un produit" placeholder="Rechercher un produit...">
+                <button aria-label="Lancer la recherche"><i class="fas fa-search" aria-hidden="true"></i></button>
+            </div>
+            <div class="nav-icons">
+                <a href="map.html" aria-label="Voir la carte"><i class="fas fa-map" aria-hidden="true"></i></a>
+                <a href="#" id="cart-btn" aria-label="Ouvrir le panier"><i class="fas fa-shopping-cart" aria-hidden="true"></i></a>
+                <a href="profil.html" aria-label="Mon profil"><i class="fas fa-user-circle" aria-hidden="true"></i></a>
+                <a href="admin.html" aria-label="Administration"><i class="fas fa-user-shield" aria-hidden="true"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="product-page">
+        <div class="main-bloc">
+            <div class="product-gallery">
+                <img src="images/roast-519336_1280.jpg" alt="Poulet fermier">
+            </div>
+            <div class="product-info">
+                <h1>Poulet Fermier Entier</h1>
+                <p class="price">12,00 € / pièce</p>
+                <p class="seller">&#128234; Vendu par <strong>Élevage du Quartier</strong></p>
+                <p class="description">Poulet élevé en plein air, nourri aux céréales locales. Chair ferme et savoureuse, peau dorée.</p>
+
+                <div class="group-order-box">
+                    <label class="group-toggle">
+                        <input type="checkbox" id="group-toggle">
+                        <span>Acheter dans le cadre d&apos;un groupe d&apos;achat</span>
+                    </label>
+                    <div id="group-input-container" class="group-input-container" hidden>
+                        <label for="group-select">Choisir un groupe pour ce produit</label>
+                        <select id="group-select">
+                            <option value="">&mdash; S&eacute;lectionner un groupe &mdash;</option>
+                            <option value="g1">Groupe Rue Nationale &mdash; 4&nbsp;/&nbsp;6 participants</option>
+                            <option value="g2">Groupe &Eacute;cole &mdash; 2&nbsp;/&nbsp;5 participants</option>
+                        </select>
+                        <a href="creer-groupe.html" class="link-create-group">+ Cr&eacute;er un nouveau groupe</a>
+                    </div>
+                </div>
+
+                <div class="product-actions">
+                    <button id="add-to-cart" class="btn-primary" aria-label="Ajouter Poulet Fermier Entier au panier">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                    </button>
+                    <button id="contact-seller" class="btn-secondary" aria-label="Contacter le vendeur">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        Contacter le vendeur
+                    </button>
+                </div>
+
+                <div class="product-meta">
+                    <div>&#128205; Retrait : Marché du quartier — Sam. 7 juin, 9h–12h</div>
+                    <div class="stock-indicator stock-low">&#128230; Stock : <strong>8 poulets restants</strong></div>
+                    <div><span class="expiry-badge">&#8987; Offre valable jusqu&apos;au <strong>8 juin 2026</strong></span></div>
+                    <div>&#127807; Cat&eacute;gorie : <a href="categorie-viandes.html">Viandes</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-section">
+            <h2>Avis clients</h2>
+            <div class="rating-summary">
+                <div class="rating-score">4.7</div>
+                <div class="rating-details">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                    <span>2 avis</span>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-user">
+                        <div class="avatar">M</div>
+                        <div><strong>Mathilde C.</strong><div class="review-date">4 juin 2026</div></div>
+                    </div>
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                </div>
+                <p>Un poulet rôti incroyable, chair fondante et goût exquis !</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-user">
+                        <div class="avatar">G</div>
+                        <div><strong>Gilles F.</strong><div class="review-date">29 mai 2026</div></div>
+                    </div>
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                </div>
+                <p>Le meilleur poulet que j'ai mangé depuis des années.</p>
+            </div>
+        </div>
+    </main>
+    <div id="cart-overlay"></div>
+    <aside id="cart-drawer">
+        <div class="cart-header">
+            <h2>Mon panier</h2>
+            <button id="close-cart" aria-label="Fermer le panier">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="cart-items">
+            <!-- Rendu dynamique par JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="total">
+                <span>Total :</span>
+                <strong id="cart-total">0,00 €</strong>
+            </div>
+            <button class="checkout-btn">Valider la commande</button>
+        </div>
+    </aside>
+
+    <!-- Modal contact vendeur -->
+    <div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
+        <div class="modal-backdrop"></div>
+        <div class="modal-box">
+            <button id="close-modal" class="modal-close" aria-label="Fermer la fenêtre de contact">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <h3 id="contact-title">Contacter <span id="contact-seller-name"></span></h3>
+            <p>📱 <strong>06 12 34 56 78</strong></p>
+            <p>✉️ <strong>vendeur@quartierco.fr</strong></p>
+            <p class="modal-note">Le vendeur répond généralement sous 24h.</p>
+        </div>
+    </div>
+
+<script>
+
+    /* --- Toast --- */
+    function showToast(msg) {
+        const existing = document.querySelector('.toast');
+        if (existing) existing.remove();
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+    }
+
+    /* --- Drawer panier --- */
+    const cartBtn    = document.getElementById('cart-btn');
+    const closeBtn   = document.getElementById('close-cart');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const overlay    = document.getElementById('cart-overlay');
+
+    function openCart()  { cartDrawer.classList.add('active');    overlay.classList.add('active');    }
+    function closeCart() { cartDrawer.classList.remove('active'); overlay.classList.remove('active'); }
+
+    cartBtn.addEventListener('click', (e) => { e.preventDefault(); openCart(); });
+    closeBtn.addEventListener('click', closeCart);
+    overlay.addEventListener('click', closeCart);
+
+    /* --- Données panier --- */
+    let cartItems = [];
+
+    function renderCart() {
+        const container = document.querySelector('.cart-items');
+        const footer    = document.querySelector('.cart-footer');
+        container.innerHTML = '';
+
+        if (cartItems.length === 0) {
+            const empty = document.createElement('p');
+            empty.style.cssText = 'text-align:center;color:#6B7A86;padding:40px 0;';
+            empty.textContent = 'Votre panier est vide.';
+            container.appendChild(empty);
+            footer.style.display = 'none';
+            return;
+        }
+
+        footer.style.display = 'block';
+        cartItems.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `
+                <img src="${item.img}" alt="${item.name}">
+                <div>
+                    <h4>${item.name}</h4>
+                    <p>${item.price.toFixed(2).replace('.', ',')} €</p>
+                </div>
+                <button class="remove-item" aria-label="Retirer ${item.name} du panier">
+                    <i class="fas fa-trash" aria-hidden="true"></i>
+                </button>`;
+            div.querySelector('.remove-item').addEventListener('click', () => {
+                const removed = cartItems.splice(index, 1)[0];
+                renderCart();
+                showToast(removed.name + ' retiré du panier');
+            });
+            container.appendChild(div);
+        });
+
+        const total = cartItems.reduce((s, i) => s + i.price, 0);
+        document.getElementById('cart-total').textContent =
+            total.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    renderCart();
+
+    document.querySelector('.checkout-btn').addEventListener('click', () => {
+        showToast('Commande en cours de traitement…');
+    });
+
+    /* --- Ajouter au panier --- */
+    document.getElementById('add-to-cart').addEventListener('click', () => {
+        const name     = document.querySelector('.product-info h1').textContent.trim();
+        const priceRaw = document.querySelector('.price').textContent;
+        const match    = priceRaw.match(/(\d+)[,.](\d+)/);
+        const price    = match ? parseFloat(match[1] + '.' + match[2]) : 0;
+        const img      = document.querySelector('.product-gallery img').getAttribute('src');
+
+        cartItems.push({ name, price, img });
+        renderCart();
+        openCart();
+        showToast('✓ ' + name + ' ajouté(e) au panier');
+    });
+
+    /* --- Contacter le vendeur --- */
+    const contactModal = document.getElementById('contact-modal');
+
+    document.getElementById('contact-seller').addEventListener('click', () => {
+        const seller = document.querySelector('.seller strong').textContent;
+        document.getElementById('contact-seller-name').textContent = seller;
+        contactModal.hidden = false;
+    });
+
+    document.getElementById('close-modal').addEventListener('click', () => {
+        contactModal.hidden = true;
+    });
+
+    contactModal.querySelector('.modal-backdrop').addEventListener('click', () => {
+        contactModal.hidden = true;
+    });
+
+    /* --- Groupe d'achat --- */
+    const groupToggle = document.getElementById('group-toggle');
+    const groupBox    = document.getElementById('group-input-container');
+
+    if (groupToggle && groupBox) {
+        groupBox.hidden = false; // CSS .group-input-container{display:none} prend le relais
+        groupToggle.addEventListener('change', () => {
+            groupBox.classList.toggle('show', groupToggle.checked);
+        });
+    }
+
+    /* --- Progression groupe (si présente) --- */
+    const groupData = {
+        g1: { current: 4, max: 6, label: '4 / 6 participants — <strong>2 places restantes</strong>' },
+        g2: { current: 2, max: 5, label: '2 / 5 participants — <strong>3 places restantes</strong>' }
+    };
+
+    const groupSelect   = document.getElementById('group-select');
+    const groupStatus   = document.getElementById('group-status');
+    const groupProgress = document.getElementById('group-progress');
+    const groupLabel    = document.getElementById('group-progress-label');
+
+    if (groupSelect && groupStatus) {
+        groupSelect.addEventListener('change', () => {
+            const data = groupData[groupSelect.value];
+            if (data) {
+                if (groupProgress) { groupProgress.value = data.current; groupProgress.max = data.max; }
+                if (groupLabel)    { groupLabel.innerHTML = data.label; }
+                groupStatus.hidden = false;
+            } else {
+                groupStatus.hidden = true;
+            }
+        });
+    }
+
+</script>
+
+</body>
+
+</html>

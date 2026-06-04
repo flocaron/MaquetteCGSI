@@ -54,7 +54,7 @@
             <div class="product-gallery">
 
                 <img id="img_pomme"
-                    src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b"
+                    src="images/apple-6757468_1280.jpg"
                     alt="Pommes Bio">
 
             </div>
@@ -114,12 +114,13 @@
 
                 <div class="product-actions">
 
-                    <button class="btn-primary" aria-label="Ajouter les Pommes Bio au panier">
+                    <button id="add-to-cart" class="btn-primary" aria-label="Ajouter les Pommes Bio au panier">
                         <i class="fas fa-cart-plus" aria-hidden="true"></i>
                         Ajouter au panier
                     </button>
 
-                    <button class="btn-secondary">
+                    <button id="contact-seller" class="btn-secondary" aria-label="Contacter Ferme du Quartier">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
                         Contacter le vendeur
                     </button>
 
@@ -242,38 +243,20 @@
         <div class="cart-header">
             <h2>Mon panier</h2>
 
-            <button id="close-cart">
-                <i class="fas fa-times"></i>
+            <button id="close-cart" aria-label="Fermer le panier">
+                <i class="fas fa-times" aria-hidden="true"></i>
             </button>
         </div>
 
         <div class="cart-items">
-
-            <div class="cart-item">
-                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2021%2F10%2F31%2F13%2F48%2Fapple-6757468_1280.jpg&f=1&nofb=1&ipt=5f7bd48dcdbe6d0387c225205f555fa1aa97bf0555d27294a9ae38f702350c1b"
-                    alt="">
-                <div>
-                    <h4>Pommes Bio</h4>
-                    <p>3,50 €</p>
-                </div>
-            </div>
-
-            <div class="cart-item">
-                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fassets.afcdn.com%2Frecipe%2F20200406%2F109475_w1024h768c1cx2318cy3375.jpg&f=1&nofb=1&ipt=89723cd0008f33269ab7931d2d1215860d19259ddec2cd8dc3d9763f12075812"
-                    alt="">
-                <div>
-                    <h4>Pain de campagne</h4>
-                    <p>2,80 €</p>
-                </div>
-            </div>
-
+            <!-- Rendu dynamique par JS -->
         </div>
 
         <div class="cart-footer">
 
             <div class="total">
                 <span>Total :</span>
-                <strong>6,30 €</strong>
+                <strong id="cart-total">0,00 €</strong>
             </div>
 
             <button class="checkout-btn">
@@ -284,70 +267,161 @@
 
     </aside>
 
-</body>
+    <!-- Modal contact vendeur -->
+    <div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
+        <div class="modal-backdrop"></div>
+        <div class="modal-box">
+            <button id="close-modal" class="modal-close" aria-label="Fermer la fenêtre de contact">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <h3 id="contact-title">Contacter <span id="contact-seller-name"></span></h3>
+            <p>📱 <strong>06 12 34 56 78</strong></p>
+            <p>✉️ <strong>ferme.quartier@exemple.fr</strong></p>
+            <p class="modal-note">Le vendeur répond généralement sous 24h.</p>
+        </div>
+    </div>
 
 <script>
 
-    const cartBtn = document.getElementById("cart-btn");
-    const closeBtn = document.getElementById("close-cart");
-    const cartDrawer = document.getElementById("cart-drawer");
-    const overlay = document.getElementById("cart-overlay");
+    /* --- Toast --- */
+    function showToast(msg) {
+        const existing = document.querySelector('.toast');
+        if (existing) existing.remove();
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+    }
 
-    cartBtn.addEventListener("click", (e) => {
-        e.preventDefault();
+    /* --- Drawer panier --- */
+    const cartBtn    = document.getElementById('cart-btn');
+    const closeBtn   = document.getElementById('close-cart');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const overlay    = document.getElementById('cart-overlay');
 
-        cartDrawer.classList.add("active");
-        overlay.classList.add("active");
+    function openCart()  { cartDrawer.classList.add('active');    overlay.classList.add('active');    }
+    function closeCart() { cartDrawer.classList.remove('active'); overlay.classList.remove('active'); }
+
+    cartBtn.addEventListener('click', (e) => { e.preventDefault(); openCart(); });
+    closeBtn.addEventListener('click', closeCart);
+    overlay.addEventListener('click', closeCart);
+
+    /* --- Données panier --- */
+    let cartItems = [
+        { name: 'Pommes Bio',       price: 3.50, img: 'images/apple-6757468_1280.jpg'  },
+        { name: 'Pain de campagne', price: 2.80, img: 'images/bread-2702292_1280.jpg'  }
+    ];
+
+    function renderCart() {
+        const container = document.querySelector('.cart-items');
+        const footer    = document.querySelector('.cart-footer');
+        container.innerHTML = '';
+
+        if (cartItems.length === 0) {
+            const empty = document.createElement('p');
+            empty.style.cssText = 'text-align:center;color:#6B7A86;padding:40px 0;';
+            empty.textContent = 'Votre panier est vide.';
+            container.appendChild(empty);
+            footer.style.display = 'none';
+            return;
+        }
+
+        footer.style.display = 'block';
+        cartItems.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `
+                <img src="${item.img}" alt="${item.name}">
+                <div>
+                    <h4>${item.name}</h4>
+                    <p>${item.price.toFixed(2).replace('.', ',')} €</p>
+                </div>
+                <button class="remove-item" aria-label="Retirer ${item.name} du panier">
+                    <i class="fas fa-trash" aria-hidden="true"></i>
+                </button>`;
+            div.querySelector('.remove-item').addEventListener('click', () => {
+                const removed = cartItems.splice(index, 1)[0];
+                renderCart();
+                showToast(removed.name + ' retiré du panier');
+            });
+            container.appendChild(div);
+        });
+
+        const total = cartItems.reduce((s, i) => s + i.price, 0);
+        document.getElementById('cart-total').textContent =
+            total.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    renderCart();
+
+    document.querySelector('.checkout-btn').addEventListener('click', () => {
+        showToast('Commande en cours de traitement…');
     });
 
-    closeBtn.addEventListener("click", () => {
-        cartDrawer.classList.remove("active");
-        overlay.classList.remove("active");
+    /* --- Ajouter au panier --- */
+    document.getElementById('add-to-cart').addEventListener('click', () => {
+        cartItems.push({
+            name:  'Pommes Bio',
+            price: 3.50,
+            img:   'images/apple-6757468_1280.jpg'
+        });
+        renderCart();
+        openCart();
+        showToast('✓ Pommes Bio ajoutées au panier');
     });
 
-    overlay.addEventListener("click", () => {
-        cartDrawer.classList.remove("active");
-        overlay.classList.remove("active");
+    /* --- Contacter le vendeur --- */
+    const contactModal = document.getElementById('contact-modal');
+
+    document.getElementById('contact-seller').addEventListener('click', () => {
+        const seller = document.querySelector('.seller strong').textContent;
+        document.getElementById('contact-seller-name').textContent = seller;
+        contactModal.hidden = false;
     });
 
-    const groupToggle =
-        document.getElementById("group-toggle");
-
-    const groupInputContainer =
-        document.getElementById("group-input-container");
-
-    groupToggle.addEventListener("change", () => {
-
-        groupInputContainer.classList.toggle(
-            "show",
-            groupToggle.checked
-        );
-
+    document.getElementById('close-modal').addEventListener('click', () => {
+        contactModal.hidden = true;
     });
 
-    /* --- Affichage de la jauge selon le groupe sélectionné --- */
+    contactModal.querySelector('.modal-backdrop').addEventListener('click', () => {
+        contactModal.hidden = true;
+    });
+
+    /* --- Groupe d'achat --- */
+    const groupToggle         = document.getElementById('group-toggle');
+    const groupInputContainer = document.getElementById('group-input-container');
+
+    groupToggle.addEventListener('change', () => {
+        groupInputContainer.classList.toggle('show', groupToggle.checked);
+    });
+
     const groupData = {
-        g1: { current: 4, max: 6, label: "4 / 6 participants — <strong>2 places restantes</strong>" },
-        g2: { current: 2, max: 5, label: "2 / 5 participants — <strong>3 places restantes</strong>" }
+        g1: { current: 4, max: 6, label: '4 / 6 participants — <strong>2 places restantes</strong>' },
+        g2: { current: 2, max: 5, label: '2 / 5 participants — <strong>3 places restantes</strong>' }
     };
 
-    const groupSelect   = document.getElementById("group-select");
-    const groupStatus   = document.getElementById("group-status");
-    const groupProgress = document.getElementById("group-progress");
-    const groupLabel    = document.getElementById("group-progress-label");
+    const groupSelect   = document.getElementById('group-select');
+    const groupStatus   = document.getElementById('group-status');
+    const groupProgress = document.getElementById('group-progress');
+    const groupLabel    = document.getElementById('group-progress-label');
 
-    groupSelect.addEventListener("change", () => {
+    groupSelect.addEventListener('change', () => {
         const data = groupData[groupSelect.value];
         if (data) {
-            groupProgress.value = data.current;
-            groupProgress.max   = data.max;
+            groupProgress.value  = data.current;
+            groupProgress.max    = data.max;
             groupLabel.innerHTML = data.label;
-            groupStatus.hidden  = false;
+            groupStatus.hidden   = false;
         } else {
             groupStatus.hidden = true;
         }
     });
 
 </script>
+
+</body>
 
 </html>
